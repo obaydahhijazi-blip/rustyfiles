@@ -1,0 +1,221 @@
+diff --git a/crates/rf-app/src/folder_view.rs b/crates/rf-app/src/folder_view.rs
+index 8217971..6f128d3 100644
+--- a/crates/rf-app/src/folder_view.rs
++++ b/crates/rf-app/src/folder_view.rs
+@@ -38,6 +38,7 @@ pub(crate) mod prop_cols;
+ mod photos;
+ /// Combined duration of selected media files for the status bar.
+ mod sel_duration;
++mod status_size;
+ pub(crate) use sel_duration::SelectionDuration;
+ /// Sorting by tag, by path and by sync state.
+ pub(crate) mod sort_ext;
+@@ -1743,6 +1744,8 @@ pub struct FolderView {
+     /// Columns for Windows properties: nothing is allocated or started until one is chosen.
+     props: prop_cols::PropState,
+     /// Combined duration of selected media files for the status bar.
++    status_hover: Option<(usize, u32)>,
++    status_size: status_size::StatusSize,
+     sel_dur: sel_duration::SelDurationState,
+     /// Ranks for a sort by tag or path (see `sort_ext`); empty and idle for every other key.
+     sortx: sort_ext::SortxState,
+@@ -2263,6 +2266,8 @@ impl FolderView {
+             },
+             selected: HashSet::new(),
+             props: prop_cols::PropState::default(),
++            status_hover: None,
++            status_size: Default::default(),
+             sel_dur: sel_duration::SelDurationState::default(),
+             sortx: Default::default(),
+             cursor: None,
+@@ -3688,6 +3693,8 @@ impl FolderView {
+             self.hover_detail_target = None;
+             self.hover_detail_serial += 1;
+             self.props_reset();
++            self.status_hover = None;
++            self.status_size = Default::default();
+             self.sel_duration_reset();
+             self.sortx_reset();
+             self.folder_sizes.clear();
+@@ -7074,6 +7081,15 @@ impl FolderView {
+ 
+     /// Loads supported file metadata after a brief hover and feeds the item hover card popup; a folder is measured once its card opens (`hover_card_opened`).
+     fn item_hover(&mut self, vi: usize, on: bool, window: &mut Window, cx: &mut Context<Self>) {
++        let old = self.status_hover;
++        if on {
++            self.status_hover = self.visible.get(vi).copied().filter(|&i| self.entries[i as usize].is_dir()).map(|i| (vi, i));
++        } else if old.is_some_and(|(v, _)| v == vi) {
++            self.status_hover = None;
++        }
++        if old != self.status_hover {
++            if self.selected.is_empty() { cx.notify(); }
++        }
+         self.menu_prefetch_hover(vi, on, cx);
+         if !on {
+             // by this item's key: when the pointer moved to the next item first, this late leave must not cancel the next one's wait
+diff --git a/crates/rf-app/src/folder_view/sel_duration.rs b/crates/rf-app/src/folder_view/sel_duration.rs
+index cbc296f..daf5490 100644
+--- a/crates/rf-app/src/folder_view/sel_duration.rs
++++ b/crates/rf-app/src/folder_view/sel_duration.rs
+@@ -90,7 +90,7 @@ pub(super) fn is_media_ext(ext: &str) -> bool {
+ }
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-struct SelectionKey {
++pub(super) struct SelectionKey {
+     generation: u64,
+     entries_gen: u64,
+     count: usize,
+@@ -106,7 +106,7 @@ fn mix64(mut x: u64) -> u64 {
+     x ^ (x >> 31)
+ }
+ 
+-fn selection_key(generation: u64, entries_gen: u64, selected: &HashSet<u32>, marquee: bool) -> SelectionKey {
++pub(super) fn selection_key(generation: u64, entries_gen: u64, selected: &HashSet<u32>, marquee: bool) -> SelectionKey {
+     let mut xor_hash = 0u64;
+     let mut sum_hash = 0u64;
+     for &i in selected {
+diff --git a/crates/rf-app/src/folder_view/status_size.rs b/crates/rf-app/src/folder_view/status_size.rs
+new file mode 100644
+index 0000000..6ba7091
+--- /dev/null
++++ b/crates/rf-app/src/folder_view/status_size.rs
+@@ -0,0 +1,104 @@
++//! An independent, cancellable measurement of just the current status-bar target.
++use super::*;
++use rf_win::foldersize::SizeBatch;
++
++#[derive(Default)]
++pub(super) struct StatusSize {
++    key: Option<sel_duration::SelectionKey>,
++    pub(super) label: Option<String>,
++    task: Option<gpui_kit::Task<()>>,
++    batch: Option<Arc<SizeBatch>>,
++}
++
++impl Drop for StatusSize {
++    fn drop(&mut self) {
++        if let Some(b) = &self.batch { b.cancel(); }
++    }
++}
++
++fn total_bytes(files: u64, batch: &SizeBatch) -> u64 {
++    (0..batch.len()).fold(files, |n, i| n.saturating_add(batch.totals(i).bytes))
++}
++
++impl FolderView {
++    pub(crate) fn status_size_text(&mut self, enabled: bool, cx: &mut Context<Self>) -> Option<String> {
++        if !enabled || self.loading || self.marquee.is_some() {
++            self.status_size = Default::default();
++            return None;
++        }
++        if self.selected.is_empty() {
++            self.status_size = Default::default();
++            let (vi,i) = self.status_hover?;
++            if self.visible.get(vi) != Some(&i) { return None; }
++            return self.hover_size_text(&self.path_of(i)?, cx);
++        }
++        let key = sel_duration::selection_key(self.generation, self.entries_gen, &self.selected, false);
++        if self.status_size.key == Some(key) { return self.status_size.label.clone(); }
++        self.status_size = Default::default();
++        self.status_size.key = Some(key);
++        let mut files = 0u64;
++        let mut dirs = Vec::new();
++        for i in self.selected.iter().copied() {
++            let e = self.entries.get(i as usize)?;
++            if !e.is_dir() {
++                files = files.saturating_add(e.size);
++                continue;
++            }
++            if e.is_symlink() || e.is_cloud_placeholder() || !self.props_local() { return None; }
++            dirs.push(self.path_of(i)?);
++        }
++        if dirs.is_empty() { return None; }
++        let pending = if crate::i18n::arabic_ui() { "جارٍ حساب الحجم…" } else { "…" };
++        self.status_size.label = Some(pending.to_owned());
++        self.status_size.task = Some(cx.spawn(async move |this, cx| {
++            cx.background_executor().timer(std::time::Duration::from_millis(120)).await;
++            let batch = SizeBatch::start(dirs);
++            if !this.update(cx, |v, _| {
++                if v.status_size.key != Some(key) { return false; }
++                v.status_size.batch = Some(batch.clone());
++                true
++            }).unwrap_or(false) { batch.cancel(); return; }
++            loop {
++                cx.background_executor().timer(std::time::Duration::from_millis(80)).await;
++                let done = batch.finished();
++                let n = total_bytes(files, &batch);
++                let label = if done { format::size(n) } else if n == 0 { pending.to_owned() } else { format!("{}…", format::size(n)) };
++                if !this.update(cx, |v, cx| {
++                    if v.status_size.key != Some(key) { return false; }
++                    if v.status_size.label.as_ref() != Some(&label) {
++                        v.status_size.label = Some(label);
++                        cx.notify();
++                    }
++                    if done { v.status_size.batch = None; }
++                    !done
++                }).unwrap_or(false) { break; }
++            }
++        }));
++        self.status_size.label.clone()
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::{SizeBatch, total_bytes};
++    #[test]
++    fn folders_and_files_include_nested_and_empty() {
++        let tmp = std::env::temp_dir().join(format!("rf-status-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
++        std::fs::create_dir(&tmp).unwrap();
++        let dirs: Vec<_> = ["بيانات", "ثان", "فارغ"].map(|s| tmp.join(s)).to_vec();
++        for d in &dirs { std::fs::create_dir(d).unwrap(); }
++        let nested = dirs[0].join("sub");
++        std::fs::create_dir(&nested).unwrap();
++        std::fs::write(nested.join("one"), [0; 1024]).unwrap();
++        std::fs::write(dirs[1].join("two"), [0; 2048]).unwrap();
++        let b = SizeBatch::start(dirs);
++        for _ in 0..500 {
++            if b.finished() { break; }
++            std::thread::sleep(std::time::Duration::from_millis(10));
++        }
++        assert!(b.finished());
++        assert_eq!(b.totals(2).bytes, 0);
++        assert_eq!(total_bytes(512, &b), 3584);
++        std::fs::remove_dir_all(tmp).unwrap();
++    }
++}
+diff --git a/crates/rf-app/src/workspace.rs b/crates/rf-app/src/workspace.rs
+index 34d3816..0b15612 100644
+--- a/crates/rf-app/src/workspace.rs
++++ b/crates/rf-app/src/workspace.rs
+@@ -9484,7 +9484,10 @@ impl Workspace {
+             loc.path().is_some() || matches!(loc, Location::Tag(_) | Location::Library { .. })
+         };
+         let dur_enabled = cx.global::<crate::settings::Settings>().statusbar_media_duration;
+-        self.active_tab().update(cx, |tab, cx| tab.sync_selection_duration(in_folder && dur_enabled, cx));
++        let folder_total = self.active_tab().update(cx, |tab, cx| {
++            tab.sync_selection_duration(in_folder && dur_enabled, cx);
++            tab.status_size_text(in_folder, cx)
++        });
+         let tab = self.active_tab().read(cx);
+         let count = tab.item_count();
+         let (sel, sel_size, has_dir) = tab.selection_summary();
+@@ -9526,7 +9529,16 @@ impl Workspace {
+             if sel > 0 {
+                 let (s, dur_shown) = format_selection_status(sel, sel_size, has_dir, sel_dur);
+                 has_dur = dur_shown;
+-                left = left.child(div().text_color(p.text).child(s));
++                // Shape the size separately so a Latin unit stays beside its number.
++                if crate::i18n::arabic_ui() {
++                    let parts = s.split(" · ").map(|part| div().child(part.to_owned()));
++                    left = left.child(h_flex().flex_row_reverse().gap_3().text_color(p.text).children(parts));
++                } else {
++                    left = left.child(div().text_color(p.text).child(s));
++                }
++            }
++            if let Some(total) = folder_total {
++                left = left.child(div().text_color(p.text).child(total));
+             }
+             // a compared split tab (Shift+F2): what this pane's marks count, and the way to end the comparison
+             if let Some(marks) = tab.compare_marks(cx) {

@@ -1,0 +1,70 @@
+diff --git a/crates/rf-app/src/folder_view.rs b/crates/rf-app/src/folder_view.rs
+index 8217971..14bfa57 100644
+--- a/crates/rf-app/src/folder_view.rs
++++ b/crates/rf-app/src/folder_view.rs
+@@ -6715,21 +6715,21 @@ impl FolderView {
+             match style {
+             // (compact: the 4 px around the picture, the gap under it and half the cell's padding go, see COMPACT_TILE_SAVE)
+             GridStyle::Tiles if crate::settings::compact_items() => {
+-                v_flex().px_1().py(px(2.)).items_center().child(div().size(visual_px).relative().flex().items_center().justify_center().child(visual).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg)))).child(beside_name(label, mark)).children(size_line)
++                v_flex().px_1().py(px(2.)).items_center().child(div().size(visual_px).relative().flex().items_center().justify_center().child(visual).when(is_psd(&e.name) && !e.is_dir(), |d| d.child(psd_mark(visual_px))).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg)))).child(beside_name(label, mark)).children(size_line)
+             }
+             // (Photos has no tile of this kind: its pictures are `photo_cell`s, what is not a picture is drawn as Tiles)
+             GridStyle::Tiles | GridStyle::Photos => v_flex()
+                 .p_1()
+                 .gap_1()
+                 .items_center()
+-                .child(div().size(visual_px + px(4.)).relative().flex().items_center().justify_center().child(visual).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg))))
++                .child(div().size(visual_px + px(4.)).relative().flex().items_center().justify_center().child(visual).when(is_psd(&e.name) && !e.is_dir(), |d| d.child(psd_mark(visual_px))).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg))))
+                 .child(beside_name(label, mark))
+                 .children(size_line),
+             GridStyle::Cards => h_flex().when(crate::i18n::arabic_ui(), |d| d.flex_row_reverse())
+                 .px_2()
+                 .gap_3()
+                 .items_center()
+-                .child(div().size(visual_px + px(4.)).flex_shrink_0().relative().flex().items_center().justify_center().child(visual).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg))))
++                .child(div().size(visual_px + px(4.)).flex_shrink_0().relative().flex().items_center().justify_center().child(visual).when(is_psd(&e.name) && !e.is_dir(), |d| d.child(psd_mark(visual_px))).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg))))
+                 .child(
+                     v_flex()
+                         .flex_1()
+@@ -6745,7 +6745,7 @@ impl FolderView {
+                 .gap_2()
+                 .items_center()
+                 .children(list_check)
+-                .child(div().size(visual_px).flex_shrink_0().relative().flex().items_center().justify_center().child(visual).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg))))
++                .child(div().size(visual_px).flex_shrink_0().relative().flex().items_center().justify_center().child(visual).when(is_psd(&e.name) && !e.is_dir(), |d| d.child(psd_mark(visual_px))).when_some(tag_dot, |d, c| d.child(crate::tags::corner_dot(c, p.card_bg))))
+                 .child({
+                     // a name too long for the tile is cut before its extension, which stays in view (issue 170: "some names are cut
+                     // off before I can see the .safetensors extension")
+@@ -6795,7 +6795,7 @@ impl FolderView {
+             .relative()
+             .overflow_hidden()
+             .rounded(px(4.))
+-            .child(div().size_full().when(dim, |d| d.opacity(0.6)).child(visual))
++            .child(div().size_full().when(dim, |d| d.opacity(0.6)).child(visual)).when(is_psd(&self.entries[ei as usize].name), |d| d.child(psd_mark(w)))
+             .when(cat == Category::Video, |d| {
+                 d.child(
+                     div()
+@@ -10158,6 +10158,7 @@ impl FolderView {
+                         ), self.part_frac(ei))).map(|d| if names_only {
+                             Self::name_target(d, vi, ei, true, hover_select, hand, cx)
+                         } else { d.into_any_element() }))
++                        .when(is_psd(&e.name) && !e.is_dir(), |d| d.child(div().w(px(4.)).h(px(15.)).rounded(px(2.)).bg(rgb(0x238bff))))
+                         .child(name_el)
+                         // encrypted: an archive member that needs a password, or an EFS file
+                         .children((e.attrs & rf_core::attrs::ENCRYPTED != 0).then(|| Icon::new(L::Lock).size(px(12.)).flex_shrink_0().text_color(p.text_secondary)))
+@@ -15554,3 +15555,14 @@ mod refresh_keeps_place_tests {
+         assert!(!refresh_keeps_place(&Location::RecycleBin, false, false));
+     }
+ }
++
++fn is_psd(name:&str)->bool {
++    name.rsplit_once('.').is_some_and(|(_,ext)|ext.eq_ignore_ascii_case("psd"))
++}
++fn psd_mark(size:Pixels)->Div {
++    let small=size<px(44.);
++    div().absolute().bottom(px(2.)).right(px(2.)).rounded(px(3.))
++        .bg(rgb(0x0065c9)).text_color(rgb(0xffffff)).text_size(px(11.)).line_height(px(16.))
++        .px(px(4.)).font_weight(FontWeight::SEMIBOLD)
++        .when(small,|d|d.w(px(12.)).h(px(4.))).when(!small,|d|d.child("PSD"))
++}

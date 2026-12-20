@@ -1,0 +1,615 @@
+diff --git a/crates/rf-app/src/bulk_rename.rs b/crates/rf-app/src/bulk_rename.rs
+index a933d5b..38ca2a2 100644
+--- a/crates/rf-app/src/bulk_rename.rs
++++ b/crates/rf-app/src/bulk_rename.rs
+@@ -412,7 +412,7 @@ impl Render for BulkRename {
+                     h_flex()
+                         .gap_3()
+                         .child(field(t!("Desen"), &self.pattern, &p))
+-                        .child(div().w(px(80.)).child(field(t!("Başlangıç"), &self.start, &p)))
++                        .child(div().w(px(80.)).child(field(crate::i18n::ar_or("رقم البداية", t!("Başlangıç")), &self.start, &p)))
+                         .child(div().w(px(80.)).child(field(t!("Adım"), &self.step, &p))),
+                 )
+                 // the parts a pattern is made of, one click each (issue 435: a number, today's date, the dates of the file)
+@@ -555,13 +555,17 @@ impl Render for BulkRename {
+         .p_1p5();
+ 
+         let status = if has_errors {
+-            format!("{} {}", crate::i18n::items(self.errors.len()), t!("yeniden adlandırılamadı"))
++            if crate::i18n::arabic_ui() { format!("عدد العناصر التي تعذّرت إعادة تسميتها: {}", self.errors.len()) }
++            else { format!("{} {}", crate::i18n::items(self.errors.len()), t!("yeniden adlandırılamadı")) }
+         } else if self.applying {
+             t!("Uygulanıyor…").to_string()
+         } else if conflicts > 0 {
+-            format!("{conflicts} {}", t!("çakışma var, düzeltmeden uygulanamaz"))
++            if crate::i18n::arabic_ui() { format!("حلّ تعارضات الأسماء قبل التطبيق. عدد التعارضات: {conflicts}") }
++            else { format!("{conflicts} {}", t!("çakışma var, düzeltmeden uygulanamaz")) }
+         } else {
+-            format!("{} {}", crate::i18n::items(changed), t!("değişecek"))
++            if crate::i18n::arabic_ui() {
++                if changed == 0 { "لن يتغيّر أي اسم".to_string() } else { format!("عدد العناصر التي ستُعاد تسميتها: {changed}") }
++            } else { format!("{} {}", crate::i18n::items(changed), t!("değişecek")) }
+         };
+ 
+         let footer = h_flex()
+diff --git a/crates/rf-app/src/conflict_dialog.rs b/crates/rf-app/src/conflict_dialog.rs
+index 9c39fc5..4acbd7a 100644
+--- a/crates/rf-app/src/conflict_dialog.rs
++++ b/crates/rf-app/src/conflict_dialog.rs
+@@ -373,7 +373,7 @@ impl Render for ConflictView {
+             c.and_then(|c| if dst { c.dst.parent() } else { c.src.parent() }).map(rf_core::history::display_name).unwrap_or_default()
+         };
+         let route = format!("{} → {}", place(self.list.first(), false), place(self.list.first(), true));
+-        let title = if n == 1 { t!("Bu ad hedefte zaten var").to_string() } else { format!("{} {}", n, t!("öğe hedefte zaten var")) };
++        let title = if n == 1 { t!("Bu ad hedefte zaten var").to_string() } else { crate::i18n::collision_count(n) };
+ 
+         // a single clash: both versions side by side under the title
+         let single = (n == 1).then(|| {
+diff --git a/crates/rf-app/src/dock/start_home.rs b/crates/rf-app/src/dock/start_home.rs
+index be20825..4ac0dc7 100644
+--- a/crates/rf-app/src/dock/start_home.rs
++++ b/crates/rf-app/src/dock/start_home.rs
+@@ -51,8 +51,8 @@ pub(super) fn rec_line(when: When, date: &str, w: Words) -> String {
+     match when {
+         When::Added => tr("Son eklenen").to_string(),
+         When::Ago(Ago::Now) => tr("Az önce").to_string(),
+-        When::Ago(Ago::Minutes(n)) => format!("{n} {} {}", tr("dk"), tr("önce")),
+-        When::Ago(Ago::Hours(n)) => format!("{n} {} {}", tr("sa"), tr("önce")),
++        When::Ago(Ago::Minutes(n)) => crate::i18n::arabic_relative(rf_core::format::Relative::Minute, n as i64).unwrap_or_else(|| format!("{n} {} {}", tr("dk"), tr("önce"))),
++        When::Ago(Ago::Hours(n)) => crate::i18n::arabic_relative(rf_core::format::Relative::Hour, n as i64).unwrap_or_else(|| format!("{n} {} {}", tr("sa"), tr("önce"))),
+         When::Ago(Ago::Yesterday) => tr("dün").to_string(),
+         When::Ago(Ago::Date) => date.to_string(),
+     }
+diff --git a/crates/rf-app/src/folder_view.rs b/crates/rf-app/src/folder_view.rs
+index 8217971..f2abb44 100644
+--- a/crates/rf-app/src/folder_view.rs
++++ b/crates/rf-app/src/folder_view.rs
+@@ -11276,7 +11276,7 @@ impl FolderView {
+                                             .whitespace_nowrap()
+                                             .text_xs()
+                                             .text_color(p.text_secondary)
+-                                            .child(div().min_w_0().overflow_hidden().text_ellipsis().child(if d.total > 0 { crate::rtl::capacity_line(&format::size(d.free), t!("boş"), &format::size(d.total)) } else { String::new() }))
++                                            .child(div().min_w_0().overflow_hidden().text_ellipsis().child(if d.total > 0 { if crate::i18n::arabic_ui() { format!("متاح \u{2066}{}\u{2069} من \u{2066}{}\u{2069}", format::size(d.free),format::size(d.total)) } else { format!("{} {} / {}", format::size(d.free), t!("boş"), format::size(d.total)) } } else { String::new() }))
+                                             .when(d.total > 0, |r| r.child(div().flex_shrink_0().child(format!("{}%", (frac * 100.).round() as u32)))),
+                                     ),
+                             )
+@@ -11843,7 +11843,7 @@ impl FolderView {
+                                         .tooltip(|w, cx| {
+                                             gpui_kit::component::tooltip::Tooltip::new(t!("Listeyi boşaltır; Windows'un kendi son kullanılanlar listesine dokunulmaz")).build(w, cx)
+                                         })
+-                                        .child(t!("Temizle"))
++                                        .child(crate::i18n::ar_or("إفراغ قائمة العناصر الأخيرة",t!("Temizle")))
+                                         .on_click(cx.listener(|this, _, _, cx| {
+                                             let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64);
+                                             crate::settings::update(cx, |s| {
+diff --git a/crates/rf-app/src/hover_tip.rs b/crates/rf-app/src/hover_tip.rs
+index ea68f0b..514eced 100644
+--- a/crates/rf-app/src/hover_tip.rs
++++ b/crates/rf-app/src/hover_tip.rs
+@@ -289,6 +289,7 @@ pub fn hover_leave(key: ItemTipKey, cx: &mut App) {
+     }
+ }
+ 
++
+ pub fn update_media(path: &PathBuf, media: Vec<(&'static str, String)>, cx: &mut App) {
+     if !cx.has_global::<HoverTipHost>() {
+         return;
+diff --git a/crates/rf-app/src/i18n.rs b/crates/rf-app/src/i18n.rs
+index ae463d2..d58022b 100644
+--- a/crates/rf-app/src/i18n.rs
++++ b/crates/rf-app/src/i18n.rs
+@@ -244,6 +244,7 @@ pub fn set(lang: Lang) {
+     ACTIVE.store(code, Ordering::Relaxed);
+     rf_core::format::set_english(l != Lang::Tr);
+     rf_core::format::set_relative_words(relative_words);
++    rf_core::format::set_relative_text(arabic_relative);
+     // (the size names of the language, where it has its own: issue 283, "МБ instead of MB" in Russian)
+     rf_core::format::set_units(match l {
+         Lang::Other(_) => rf_core::format::units_for(l.code()),
+@@ -454,14 +455,59 @@ fn counted(n: usize, tr: &str, one: &str, other: &str, en_one: &str, en_other: &
+ 
+ /// "1 öğe" / "5 öğe" (Tr), "1 item" / "5 items" (En).
+ pub fn items(n: usize) -> String {
++    if arabic_ui() { return arabic_items(n, false); }
+     counted(n, "{n} öğe", "@items_one", "@items_other", "{n} item", "{n} items")
+ }
+ 
+ /// "3 öğe seçildi" / "3 items selected".
+ pub fn items_selected(n: usize) -> String {
++    if arabic_ui() { return arabic_items(n, true); }
+     counted(n, "{n} öğe seçildi", "@selected_one", "@selected_other", "{n} item selected", "{n} items selected")
+ }
+ 
++/// Localise by function when a single source key serves unrelated controls.
++pub(crate) fn ar_or(ar: &'static str, other: &'static str) -> &'static str {
++    if arabic_ui() { ar } else { other }
++}
++
++pub(crate) fn delete_action(permanent: bool) -> &'static str {
++    ar_or(if permanent { "حذف نهائي" } else { "نقل إلى السلة" }, t("Sil"))
++}
++
++pub(crate) fn delete_message(what: &str, permanent: bool) -> String {
++    if arabic_ui() {
++        let how = if permanent { "ستُحذف العناصر المحدّدة نهائيًا. لا يمكن التراجع عن هذا الإجراء." }
++                  else { "ستُنقل العناصر المحدّدة إلى سلة المهملات." };
++        format!("{how}\n\u{2068}{what}\u{2069}")
++    } else {
++        let how = if permanent { t("geri alınamayacak şekilde silinecek.") } else { t("geri dönüşüm kutusuna taşınacak.") };
++        format!("{what} {how}")
++    }
++}
++
++pub(crate) fn collision_count(n: usize) -> String {
++    if arabic_ui() { format!("عدد الأسماء المتعارضة في الوجهة: {n}") }
++    else { format!("{} {}", n, t("öğe hedefte zaten var")) }
++}
++
++pub(crate) fn arabic_relative(kind: rf_core::format::Relative, n: i64) -> Option<String> {
++    use rf_core::format::Relative;
++    if !arabic_ui() { return None; }
++    let (one, two, few, many) = match kind {
++        Relative::Now => return Some("للتو".to_owned()),
++        Relative::Minute => ("دقيقة", "دقيقتين", "دقائق", "دقيقة"),
++        Relative::Hour => ("ساعة", "ساعتين", "ساعات", "ساعة"),
++        Relative::Day => ("يوم", "يومين", "أيام", "يومًا"),
++    };
++    Some(match n {
++        1 => format!("منذ {one}"),
++        2 => format!("منذ {two}"),
++        _ if (3..=10).contains(&(n % 100)) => format!("منذ {n} {few}"),
++        _ if n % 100 < 3 => format!("منذ {n} {one}"),
++        _ => format!("منذ {n} {many}"),
++    })
++}
++
+ #[macro_export]
+ macro_rules! t {
+     ($s:literal) => {
+@@ -489,6 +535,61 @@ mod tests {
+         assert_eq!(format!("{:08x}", key_id("Aranacak metin")), "29b4f21c");
+     }
+ 
++    #[test]
++    fn arabic_catalogue_and_context() {
++        use rf_core::format::Relative::*;
++        set(Lang::from_code("ar"));
++        let source: Vec<serde_json::Value> = serde_json::from_str(include_str!("../locales/_source.json")).unwrap();
++        let expected: HashMap<String, String> = serde_json::from_str(include_str!("../locales/ar.json")).unwrap();
++        assert_eq!(source.len(), expected.len());
++        for row in source {
++            let k = row["key"].as_str().unwrap();
++            let id = row["id"].as_str().unwrap();
++            assert!(!expected[id].trim().is_empty());
++            assert_eq!(template(k), Some(expected[id].as_str()), "{id} {k}");
++        }
++        let now = chrono::Local::now().timestamp_millis();
++        rf_core::format::set_date_style(rf_core::format::DateStyle::Relative);
++        assert_eq!(rf_core::format::datetime(now - 120_000), "منذ دقيقتين");
++        assert_eq!(delete_action(true), "حذف نهائي");
++        assert_eq!(delete_action(false), "نقل إلى السلة");
++        let path = r"C:\Users\Design\صور\test.psd";
++        assert!(delete_message(path, true).contains(path));
++        assert!(delete_message(path, false).contains("سلة المهملات"));
++        assert!(!delete_message(path, true).contains("سلة المهملات"));
++        assert_eq!(collision_count(3), "عدد الأسماء المتعارضة في الوجهة: 3");
++        for (kind, n, s) in [(Now, 0, "للتو"), (Minute, 1, "منذ دقيقة"), (Minute, 2, "منذ دقيقتين"),
++            (Minute, 5, "منذ 5 دقائق"), (Hour, 2, "منذ ساعتين"), (Hour, 11, "منذ 11 ساعة"), (Day, 3, "منذ 3 أيام"), (Day, 100, "منذ 100 يوم"), (Day, 103, "منذ 103 أيام")] {
++            assert_eq!(arabic_relative(kind, n).as_deref(), Some(s));
++        }
++        assert_eq!(t("Sağdaki sekmeleri kapat"), "إغلاق التبويبات على اليمين");
++        assert_eq!(t("Soldaki sekmeleri kapat"), "إغلاق التبويبات على اليسار");
++        assert_eq!(t("Sağa döndür"), "تدوير لليمين");
++        assert_eq!(t("Sola döndür"), "تدوير لليسار");
++        assert_eq!(t("Yalnızca daha yenileri değiştir"), "الاستبدال إذا كان الوارد أحدث");
++        assert_eq!(t("Değiştirme"), "تاريخ التعديل");
++        assert_eq!(t("Sabitlemeyi kaldır"), "فكّ التثبيت");
++        set(Lang::En);
++        assert!(arabic_relative(Minute, 2).is_none());
++        assert_eq!(delete_action(true), "Delete");
++    }
++
++    #[test]
++    fn arabic_ui_covers_labels_and_counts() {
++        let lang = Lang::from_code("ar");
++        assert!(Lang::all().contains(&lang));
++        set(lang);
++        assert!(arabic_ui());
++        assert_eq!(t("Ayarlar"), "الإعدادات");
++        for (n, expected) in [(0, "لا عناصر"), (1, "عنصر واحد"), (2, "عنصران"), (5, "5 عناصر"), (12, "12 عنصرًا"), (100, "100 عنصر")] {
++            assert_eq!(items(n), format!("\u{2067}{expected}\u{2069}"));
++        }
++        assert!(items_selected(2).contains("تحديد عنصرين"));
++        set(Lang::En);
++        assert!(!arabic_ui());
++        assert_eq!(items(5), "5 items");
++    }
++
+     #[test]
+     fn codes_round_trip_and_windows_tags_match() {
+         assert_eq!(Lang::from_code("tr"), Lang::Tr);
+diff --git a/crates/rf-app/src/ops.rs b/crates/rf-app/src/ops.rs
+index 623838a..95b0d88 100644
+--- a/crates/rf-app/src/ops.rs
++++ b/crates/rf-app/src/ops.rs
+@@ -550,10 +550,10 @@ impl FolderView {
+         let view = cx.entity().downgrade();
+         crate::prompt::show(
+             t!("Kalıcı olarak silinsin mi?"),
+-            Some(format!("{what} {}", t!("geri alınamayacak şekilde silinecek."))),
++            Some(crate::i18n::delete_message(&what, true)),
+             None,
+             vec![
+-                crate::prompt::Button::new(t!("Sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
++                crate::prompt::Button::new(crate::i18n::delete_action(true), crate::prompt::Kind::Danger, move |_, _, cx| {
+                     let (items, view) = (items.clone(), view.clone());
+                     let title = format!("{} {}", t!("Kalıcı olarak siliniyor:"), crate::i18n::items(items.len()));
+                     crate::status_center::start_with(
+@@ -636,10 +636,10 @@ impl FolderView {
+         }
+         crate::prompt::show(
+             t!("Kalıcı olarak silinsin mi?"),
+-            Some(format!("{what} {}", t!("geri alınamayacak şekilde silinecek."))),
++            Some(crate::i18n::delete_message(&what, true)),
+             None,
+             vec![
+-                crate::prompt::Button::new(t!("Sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
++                crate::prompt::Button::new(crate::i18n::delete_action(true), crate::prompt::Kind::Danger, move |_, _, cx| {
+                     let view = view.clone();
+                     crate::status_center::delete_in_shell(cx, paths.clone(), move |cx| {
+                         let _ = view.update(cx, |v, cx| v.refresh(cx));
+@@ -925,7 +925,7 @@ impl FolderView {
+                 Some(format!("{what} {}", t!("arşivden kalıcı olarak silinecek."))),
+                 None,
+                 vec![
+-                    crate::prompt::Button::new(t!("Sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
++                    crate::prompt::Button::new(crate::i18n::delete_action(true), crate::prompt::Kind::Danger, move |_, _, cx| {
+                         crate::archive_view::delete_inside(cx, archive.clone(), inners.clone());
+                         Ok(())
+                     }),
+@@ -965,9 +965,9 @@ impl FolderView {
+             crate::i18n::items(paths.len())
+         };
+         let (title, msg) = if permanent {
+-            (t!("Kalıcı olarak silinsin mi?"), format!("{what} {}", t!("geri alınamayacak şekilde silinecek.")))
++            (t!("Kalıcı olarak silinsin mi?"), crate::i18n::delete_message(&what, true))
+         } else {
+-            (t!("Geri dönüşüm kutusuna taşınsın mı?"), format!("{what} {}", t!("geri dönüşüm kutusuna taşınacak.")))
++            (t!("Geri dönüşüm kutusuna taşınsın mı?"), crate::i18n::delete_message(&what, false))
+         };
+         let msg = if device { format!("{msg} {}", t!("An item named like a Windows device (such as \"nul\") cannot go to the Recycle Bin.")) } else { msg };
+         crate::prompt::show(
+@@ -975,7 +975,7 @@ impl FolderView {
+             Some(msg),
+             None,
+             vec![
+-                crate::prompt::Button::new(t!("Sil"), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
++                crate::prompt::Button::new(crate::i18n::delete_action(permanent), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
+                     crate::status_center::delete(cx, paths.clone(), permanent);
+                     Ok(())
+                 }),
+diff --git a/crates/rf-app/src/organizer/editor.rs b/crates/rf-app/src/organizer/editor.rs
+index e4aa646..8fc2701 100644
+--- a/crates/rf-app/src/organizer/editor.rs
++++ b/crates/rf-app/src/organizer/editor.rs
+@@ -74,8 +74,8 @@ fn cmp_label(field: Field, cmp: Cmp) -> &'static str {
+     match (field, cmp) {
+         (Field::Size, Cmp::Greater) => t!("şundan büyük"),
+         (Field::Size, Cmp::Less) => t!("şundan küçük"),
+-        (_, Cmp::Greater) => t!("daha eski"),
+-        (_, Cmp::Less) => t!("daha yeni"),
++        (_, Cmp::Greater) => crate::i18n::ar_or("أقدم من", t!("daha eski")),
++        (_, Cmp::Less) => crate::i18n::ar_or("أحدث من", t!("daha yeni")),
+     }
+ }
+ 
+diff --git a/crates/rf-app/src/properties_view.rs b/crates/rf-app/src/properties_view.rs
+index a628b41..091f96f 100644
+--- a/crates/rf-app/src/properties_view.rs
++++ b/crates/rf-app/src/properties_view.rs
+@@ -1268,7 +1268,7 @@ impl PropsView {
+                         let (size, contents) = match &self.folder {
+                             Some(Some(fs)) => (
+                                 crate::preview::size_and_bytes(fs.bytes),
+-                                format!("{} {}, {} {}", group(fs.files), t!("dosya"), group(fs.dirs), t!("klasör")),
++                                (if crate::i18n::arabic_ui() { format!("عدد الملفات {}، عدد المجلدات {}", group(fs.files), group(fs.dirs)) } else { format!("{} {}, {} {}", group(fs.files), t!("dosya"), group(fs.dirs), t!("klasör")) }),
+                             ),
+                             Some(None) if self.folder.is_some() => (t!("Hesaplanıyor…").into(), t!("Hesaplanıyor…").into()),
+                             _ => ("—".into(), "—".into()),
+@@ -1289,7 +1289,7 @@ impl PropsView {
+         } else if let Some(t) = &self.totals {
+             let dir = self.paths[0].parent().map(|d| breakable(&d.to_string_lossy())).unwrap_or_default();
+             let sel_files = (self.paths.len() as u64).saturating_sub(t.sel_dirs);
+-            card1.push(row(p, t!("Seçim"), format!("{} {}, {} {}", group(sel_files), t!("dosya"), group(t.sel_dirs), t!("klasör"))));
++            card1.push(row(p, t!("Seçim"), (if crate::i18n::arabic_ui() { format!("عدد الملفات {}، عدد المجلدات {}", group(sel_files), group(t.sel_dirs)) } else { format!("{} {}, {} {}", group(sel_files), t!("dosya"), group(t.sel_dirs), t!("klasör")) })));
+             let kind = match (&t.same_ext, t.sel_dirs) {
+                 (Some(Some(e)), 0) if !e.is_empty() => format!("{} .{e}", t!("Tümü şu türde:")),
+                 (_, d) if d as usize == self.paths.len() => t!("Tümü klasör").to_string(),
+@@ -1300,7 +1300,7 @@ impl PropsView {
+             let suffix = if t.done { String::new() } else { format!(" — {}", t!("hesaplanıyor…")) };
+             card1.push(row(p, t!("Boyut"), format!("{}{suffix}", crate::preview::size_and_bytes(t.bytes))));
+             card1.push(row(p, t!("Disk üzerindeki boyut"), format!("{}{suffix}", crate::preview::size_and_bytes(t.on_disk))));
+-            card1.push(row(p, t!("İçerik"), format!("{} {}, {} {}", group(t.files), t!("dosya"), group(t.dirs), t!("klasör"))));
++            card1.push(row(p, t!("İçerik"), (if crate::i18n::arabic_ui() { format!("عدد الملفات {}، عدد المجلدات {}", group(t.files), group(t.dirs)) } else { format!("{} {}, {} {}", group(t.files), t!("dosya"), group(t.dirs), t!("klasör")) })));
+         }
+         out.push(card(p, card1));
+ 
+@@ -1796,7 +1796,7 @@ impl PropsView {
+                 }
+                 let label = match r {
+                     Right::Full => t!("Tam denetim"),
+-                    Right::Modify => t!("Değiştirme"),
++                    Right::Modify => crate::i18n::ar_or("صلاحية التعديل", t!("Değiştirme")),
+                     Right::ReadExecute => t!("Okuma ve yürütme"),
+                     Right::List => t!("Klasör içeriğini listeleme"),
+                     Right::Read => t!("Okuma"),
+diff --git a/crates/rf-app/src/quick_search.rs b/crates/rf-app/src/quick_search.rs
+index 321e740..898c4a5 100644
+--- a/crates/rf-app/src/quick_search.rs
++++ b/crates/rf-app/src/quick_search.rs
+@@ -1840,7 +1840,7 @@ impl Render for QuickSearch {
+                                     .rounded(theme::RADIUS_SM)
+                                     .cursor_pointer()
+                                     .hover(|s| s.bg(p.hover).text_color(p.text))
+-                                    .child(t!("Temizle"))
++                                    .child(crate::i18n::ar_or("مسح سجل البحث", t!("Temizle")))
+                                     .on_click(cx.listener(|this, _, _, cx| this.forget_recent(None, cx))),
+                             ),
+                     );
+diff --git a/crates/rf-app/src/recycle_view.rs b/crates/rf-app/src/recycle_view.rs
+index 0ff573b..748f9f2 100644
+--- a/crates/rf-app/src/recycle_view.rs
++++ b/crates/rf-app/src/recycle_view.rs
+@@ -761,6 +761,11 @@ impl RecycleView {
+     }
+ }
+ 
++pub(crate) fn arabic_total(shown: usize, count: usize, bytes: u64) -> String {
++    let count_text = if shown == count { crate::i18n::items(count) } else { format!("عرض {shown} من {count}") };
++    format!("\u{200f}{count_text} · \u{2066}{}\u{2069}", format::size(bytes))
++}
++
+ fn button(id: &'static str, icon: L, label: &'static str, enabled: bool, p: &Palette) -> Stateful<Div> {
+     h_flex().when(crate::i18n::arabic_ui(), |d| d.flex_row_reverse().text_right())
+         .id(id)
+@@ -1084,7 +1089,7 @@ impl Render for RecycleView {
+                     .child(div().text_xs().text_color(p.text_secondary).child(if self.activity.loading {
+                         // (the bin is still being read: what it says is what has been read so far)
+                         format!("{} · {}", t!("Yükleniyor…"), crate::i18n::items(self.items.len()))
+-                    } else if filtered {
++                    } else if crate::i18n::arabic_ui() { arabic_total(self.order.len(), self.items.len(), total) } else if filtered {
+                         format!("{} / {} · {}", self.order.len(), crate::i18n::items(self.items.len()), format::size(total))
+                     } else {
+                         format!("{} · {}", crate::i18n::items(self.items.len()), format::size(total))
+diff --git a/crates/rf-app/src/settings_nav.rs b/crates/rf-app/src/settings_nav.rs
+index 4d2780d..5ff4040 100644
+--- a/crates/rf-app/src/settings_nav.rs
++++ b/crates/rf-app/src/settings_nav.rs
+@@ -111,6 +111,7 @@ impl SubInfo {
+     /// The page's name as shown: the Dock's island pages are "top" and "bottom" with the Dock on the right edge of the screen
+     /// (discussion 1594: "Dock: left island" named the island at the top). Turkish source text, translated where it is drawn.
+     pub fn shown_name(&self) -> &'static str {
++        if self.sub == Sub::LookContent && crate::i18n::arabic_ui() { return "المحتوى"; }
+         match (self.sub, crate::settings::dock_on_right()) {
+             (Sub::DockLeft, true) => "Dock: üst ada",
+             (Sub::DockRight, true) => "Dock: alt ada",
+diff --git a/crates/rf-app/src/settings_view.rs b/crates/rf-app/src/settings_view.rs
+index 6aaa16c..47bcef6 100644
+--- a/crates/rf-app/src/settings_view.rs
++++ b/crates/rf-app/src/settings_view.rs
+@@ -6182,7 +6182,7 @@ fn look(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
+                 "look-imgtheme",
+                 p,
+                 l.look_image_theme,
+-                vec![(LookImageTheme::Dark, t!("Koyu").into()), (LookImageTheme::Light, t!("Açık").into())],
++                vec![(LookImageTheme::Dark, t!("Koyu").into()), (LookImageTheme::Light, crate::i18n::ar_or("فاتح", t!("Açık")).into())],
+                 |s, v| s.look_image_theme = v,
+             ),
+         ),
+@@ -7043,7 +7043,7 @@ fn about_wordmark(p: &Palette) -> AnyElement {
+ }
+ 
+ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
+-    let ver = crate::installer::version_full();
++    let ver = if crate::i18n::arabic_ui() {crate::installer::version_full().replace(" · unknown · ", " · نسخة محلية · ")} else {crate::installer::version_full()};
+     let version = format!("{} {ver}", t!("Sürüm:"));
+     let pp = *p;
+     let s = cx.global::<Settings>().clone();
+@@ -7073,7 +7073,8 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
+         ]
+     };
+     let mut v = vec![
+-        about_wordmark(p),
++        h_flex().when(crate::i18n::arabic_ui(), |d| d.flex_row_reverse()).when(crate::i18n::arabic_ui(), |d| d.justify_end()).child(about_wordmark(p)).into_any_element(),
++        div().text_right().text_sm().text_color(p.text).child("تعريب obaydah.graphics").into_any_element(),
+         card(
+             p,
+             L::FolderOpen,
+diff --git a/crates/rf-app/src/shelf_view.rs b/crates/rf-app/src/shelf_view.rs
+index b45976f..88b30a3 100644
+--- a/crates/rf-app/src/shelf_view.rs
++++ b/crates/rf-app/src/shelf_view.rs
+@@ -214,7 +214,7 @@ impl Render for ShelfView {
+                     cx.emit(ShelfEvent::Transfer(Transfer::Move, items));
+                 }
+             })))
+-            .child(Self::button("shelf-clear", crate::t!("Temizle"), L::Trash, &p, false).on_click(cx.listener(|this, _, _, cx| {
++            .child(Self::button("shelf-clear", crate::i18n::ar_or("إفراغ الرف", crate::t!("Temizle")), L::Trash, &p, false).on_click(cx.listener(|this, _, _, cx| {
+                 this.shelf.clear();
+                 cx.notify();
+             })));
+diff --git a/crates/rf-app/src/shell/desktop/operations.rs b/crates/rf-app/src/shell/desktop/operations.rs
+index fc893ae..d9004c3 100644
+--- a/crates/rf-app/src/shell/desktop/operations.rs
++++ b/crates/rf-app/src/shell/desktop/operations.rs
+@@ -396,7 +396,7 @@ impl DesktopView {
+             Some(msg),
+             None,
+             vec![
+-                crate::prompt::Button::new(t!("Herkes için sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
++                crate::prompt::Button::new(crate::i18n::ar_or(if to_bin { "نقل إلى السلة للجميع" } else { "حذف نهائي للجميع" }, t!("Herkes için sil")), crate::prompt::Kind::Danger, move |_, _, cx| {
+                     if !own.is_empty() {
+                         let permanent = permanent || !cx.global::<crate::settings::Settings>().delete_to_bin;
+                         crate::status_center::delete(cx, own.clone(), permanent);
+@@ -462,16 +462,16 @@ impl DesktopView {
+         }
+         let what = if paths.len() == 1 { format!("\"{}\"", rf_core::history::display_name(&paths[0])) } else { crate::i18n::items(paths.len()) };
+         let (title, msg) = if permanent {
+-            (t!("Kalıcı olarak silinsin mi?"), format!("{what} {}", t!("geri alınamayacak şekilde silinecek.")))
++            (t!("Kalıcı olarak silinsin mi?"), crate::i18n::delete_message(&what, true))
+         } else {
+-            (t!("Geri dönüşüm kutusuna taşınsın mı?"), format!("{what} {}", t!("geri dönüşüm kutusuna taşınacak.")))
++            (t!("Geri dönüşüm kutusuna taşınsın mı?"), crate::i18n::delete_message(&what, false))
+         };
+         crate::prompt::show(
+             title,
+             Some(msg),
+             None,
+             vec![
+-                crate::prompt::Button::new(t!("Sil"), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
++                crate::prompt::Button::new(crate::i18n::delete_action(permanent), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
+                     crate::status_center::delete(cx, paths.clone(), permanent);
+                     Ok(())
+                 }),
+diff --git a/crates/rf-app/src/status_center.rs b/crates/rf-app/src/status_center.rs
+index 3520e57..467f979 100644
+--- a/crates/rf-app/src/status_center.rs
++++ b/crates/rf-app/src/status_center.rs
+@@ -989,7 +989,7 @@ pub fn paste_virtual(cx: &mut App, dest: std::path::PathBuf, after: impl FnOnce(
+                         let message = if clashes.len() == 1 {
+                             format!("{}: {}", t!("Bu ad hedefte zaten var"), clashes[0])
+                         } else {
+-                            format!("{} {}", clashes.len(), t!("öğe hedefte zaten var"))
++                            crate::i18n::collision_count(clashes.len())
+                         };
+                         let labels = vec![
+                             (t!("Değiştir").into(), crate::prompt::Kind::Primary),
+diff --git a/crates/rf-app/src/suggest.rs b/crates/rf-app/src/suggest.rs
+index 0dd7b7f..2aca026 100644
+--- a/crates/rf-app/src/suggest.rs
++++ b/crates/rf-app/src/suggest.rs
+@@ -296,7 +296,7 @@ impl Item {
+                 t!("Explorer'da açılan bir klasör, onu kim açmış olursa olsun rustyfiles'ta açılır"),
+             ),
+             Item::Dock => (L::PanelBottom, t!("Dock"), t!("Görev çubuğu yerine Başlat, uygulamalar, tepsi ve saat; tek anahtarla kapanır")),
+-            Item::Glass => (L::Sparkles, "HyperGlass", t!("Pencerelerin arkası cam gibi buzlu görünür")),
++            Item::Glass => (L::Sparkles, crate::i18n::ar_or("تأثير الزجاج المصنفر","HyperGlass"), t!("Pencerelerin arkası cam gibi buzlu görünür")),
+             Item::Archives => (
+                 L::FileArchive,
+                 t!("Arşivler rustyfiles'ta açılsın"),
+diff --git a/crates/rf-app/src/transfer_view.rs b/crates/rf-app/src/transfer_view.rs
+index cfc3796..70a7107 100644
+--- a/crates/rf-app/src/transfer_view.rs
++++ b/crates/rf-app/src/transfer_view.rs
+@@ -293,11 +293,11 @@ fn answer_buttons(ops: &Entity<Ops>, p: &Palette, v: &OpView) -> Vec<AnyElement>
+     // one item only: keep both, the arriving one under a name the user types (discussion 1194)
+     if one {
+         let ops2 = ops.clone();
+-        v_out.push(text_button(("q-as", id as usize), p, t!("Başka adla…"), false, move |window, cx| ask_name_for(&ops2, id, window, cx)));
++        v_out.push(text_button(("q-as", id as usize), p, crate::i18n::ar_or("تسمية", t!("Başka adla…")), false, move |window, cx| ask_name_for(&ops2, id, window, cx)));
+     }
+     v_out.extend([
+         // the full list is the dialog's: opened here, in the window the click is in
+-        text_button(("q-each", id as usize), p, t!("Seç…"), false, {
++        text_button(("q-each", id as usize), p, crate::i18n::ar_or("تفاصيل", t!("Seç…")), false, {
+             let ops = ops.clone();
+             move |window, cx| {
+                 let w = window.window_handle();
+diff --git a/crates/rf-app/src/workspace.rs b/crates/rf-app/src/workspace.rs
+index 34d3816..91a668c 100644
+--- a/crates/rf-app/src/workspace.rs
++++ b/crates/rf-app/src/workspace.rs
+@@ -7776,7 +7776,7 @@ impl Workspace {
+         let count = if st.loading {
+             // (the bin is still being read: the count is what has been read so far)
+             format!("{} · {}", t!("Yükleniyor…"), crate::i18n::items(st.count))
+-        } else if st.shown == st.count {
++        } else if crate::i18n::arabic_ui() { crate::recycle_view::arabic_total(st.shown, st.count, st.total) } else if st.shown == st.count {
+             format!("{} · {}", crate::i18n::items(st.count), rf_core::format::size(st.total))
+         } else {
+             format!("{} / {} · {}", st.shown, crate::i18n::items(st.count), rf_core::format::size(st.total))
+diff --git a/crates/rf-core/src/format.rs b/crates/rf-core/src/format.rs
+index 30d5bf7..1a31bfb 100644
+--- a/crates/rf-core/src/format.rs
++++ b/crates/rf-core/src/format.rs
+@@ -26,7 +26,13 @@ pub fn set_system_date(f: fn(&chrono::DateTime<Local>) -> Option<String>) {
+ 
+ /// A local date and time as the system writes it, else "05.11.2026 13:45".
+ fn local(dt: &chrono::DateTime<Local>) -> String {
+-    SYSTEM_FORMAT.get().and_then(|f| f(dt)).unwrap_or_else(|| dt.format("%d.%m.%Y %H:%M").to_string())
++    let mut stamp = SYSTEM_FORMAT.get().and_then(|f| f(dt)).unwrap_or_else(|| dt.format("%d.%m.%Y %H:%M").to_string());
++    if UNITS.read().ok().is_some_and(|u| u.as_ref().is_some_and(|v| v.bytes == "بايت")) {
++        for (en, ar) in [("AM","ص"),("PM","م")] {
++            if stamp.ends_with(en) { stamp.truncate(stamp.len()-2); stamp.push_str(ar); }
++        }
++    }
++    stamp
+ }
+ 
+ /// A local date as the system writes it, else "05.11.2026".
+@@ -103,6 +109,7 @@ pub fn units_for(code: &str) -> Option<Units> {
+     const CYR_IEC: [&str; 5] = ["КиБ", "МиБ", "ГиБ", "ТиБ", "ПиБ"];
+     // (exact codes: a Latin-script Serbian, "sr-Latn", must not get the Cyrillic names; the Mac's "sr" is Cyrillic)
+     let (bytes, units, iec) = match code {
++        "ar" => return Some(Units { bytes: "بايت", units: LATIN, iec: LATIN_IEC, mark: '.' }),
+         "ru-RU" | "ru" | "uk-UA" | "uk" | "be-BY" | "be" => ("байт", CYR, CYR_IEC),
+         "bg" => ("байта", CYR, CYR_IEC),
+         "sr-Cyrl" | "sr" => ("бајтова", CYR, CYR_IEC),
+@@ -119,6 +126,14 @@ pub fn units_for(code: &str) -> Option<Units> {
+ /// "vor {n} Min.", "3 分钟前") and puts the number in where `{n}` stands.
+ pub type RelativeWords = fn(Relative) -> &'static str;
+ 
++/// Optional complete phrases for languages whose unit and word order depend on n.
++pub type RelativeText = fn(Relative, i64) -> Option<String>;
++static RELATIVE_TEXT: std::sync::OnceLock<RelativeText> = std::sync::OnceLock::new();
++
++pub fn set_relative_text(f: RelativeText) {
++    let _ = RELATIVE_TEXT.set(f);
++}
++
+ static RELATIVE_WORDS: std::sync::OnceLock<RelativeWords> = std::sync::OnceLock::new();
+ 
+ /// Gives the relative times their words. Set once (a second call changes nothing).
+@@ -162,6 +177,9 @@ fn turkish_relative(kind: Relative) -> &'static str {
+ /// A relative time with its number: "5 min ago", "az önce". The words come from [`set_relative_words`]; without it, English or
+ /// Turkish by `en` (the flag `set_english` sets).
+ fn relative(kind: Relative, n: i64, en: bool) -> String {
++    if let Some(text) = RELATIVE_TEXT.get().and_then(|f| f(kind, n)) {
++        return text;
++    }
+     let template = match RELATIVE_WORDS.get() {
+         Some(f) => f(kind),
+         None if en => english_relative(kind),
+@@ -192,6 +210,15 @@ fn size_in(bytes: u64, en: bool, decimal: bool, iec: bool, own: Option<&Units>)
+         let names = if iec { &o.iec } else { &o.units };
+         units = [o.bytes, names[0], names[1], names[2], names[3], names[4]];
+     }
++    if units[0] == "بايت" && (bytes as f64) < base {
++        let kb = bytes as f64 / base;
++        let number = if bytes == 0 { "0".to_owned() } else if kb < 0.01 || kb >= 0.995 {
++            format!("{kb:.3}")
++        } else {
++            format!("{kb:.2}")
++        };
++        return format!("{number} {}", units[1]);
++    }
+     if (bytes as f64) < base {
+         // ("1 byte", not "1 bytes")
+         let word = if bytes == 1 && units[0] == "bytes" { "byte" } else { units[0] };
+@@ -239,6 +266,16 @@ fn size_in(bytes: u64, en: bool, decimal: bool, iec: bool, own: Option<&Units>)
+ mod units_tests {
+     use super::{size_in, units_for};
+ 
++    #[test]
++    fn arabic_compact_sizes() {
++        let ar = units_for("ar").unwrap();
++        let show = |n| size_in(n, true, false, false, Some(&ar));
++        for (n, expected) in [(0,"0 KB"), (1,"0.001 KB"), (512,"0.50 KB"), (1023,"0.999 KB"), (1024,"1.00 KB"), (1<<20,"1.00 MB"), (1<<30,"1.00 GB"), (1<<40,"1.00 TB")] {
++            assert_eq!(show(n), expected);
++        }
++        assert_eq!(size_in(500, true, true, false, Some(&ar)), "0.50 KB");
++    }
++
+     #[test]
+     fn a_cyrillic_language_has_its_own_size_names_and_comma() {
+         let ru = units_for("ru-RU").unwrap();
