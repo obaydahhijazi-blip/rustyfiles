@@ -289,6 +289,7 @@ pub fn hover_leave(key: ItemTipKey, cx: &mut App) {
     }
 }
 
+
 pub fn update_media(path: &PathBuf, media: Vec<(&'static str, String)>, cx: &mut App) {
     if !cx.has_global::<HoverTipHost>() {
         return;

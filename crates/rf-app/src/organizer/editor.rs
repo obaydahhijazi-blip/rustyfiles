@@ -74,8 +74,8 @@ fn cmp_label(field: Field, cmp: Cmp) -> &'static str {
     match (field, cmp) {
         (Field::Size, Cmp::Greater) => t!("şundan büyük"),
         (Field::Size, Cmp::Less) => t!("şundan küçük"),
-        (_, Cmp::Greater) => t!("daha eski"),
-        (_, Cmp::Less) => t!("daha yeni"),
+        (_, Cmp::Greater) => crate::i18n::ar_or("أقدم من", t!("daha eski")),
+        (_, Cmp::Less) => crate::i18n::ar_or("أحدث من", t!("daha yeni")),
     }
 }
 
@@ -704,8 +704,8 @@ impl Render for EditorView {
             };
             let is_age = matches!(field, Field::Modified | Field::Created);
             // (Turkish puts the number first: "30 günden daha eski")
-            let mut line = h_flex().gap_2().items_start().child(div().w(px(FIELD_COL)).flex_shrink_0().child(field_box));
-            line = if is_age { line.child(value).child(div().flex_shrink_0().child(op_box)) } else { line.child(div().flex_shrink_0().child(op_box)).child(value) };
+            let mut line = h_flex().gap_2().items_start().when(crate::i18n::arabic_ui(), |d| d.flex_row_reverse()).child(div().w(px(FIELD_COL)).flex_shrink_0().child(field_box));
+            line = if is_age && !crate::i18n::arabic_ui() { line.child(value).child(div().flex_shrink_0().child(op_box)) } else { line.child(div().flex_shrink_0().child(op_box)).child(value) };
             cond_rows = cond_rows.child(
                 line
                     .child(

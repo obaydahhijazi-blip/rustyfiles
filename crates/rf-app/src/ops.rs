@@ -550,10 +550,10 @@ impl FolderView {
         let view = cx.entity().downgrade();
         crate::prompt::show(
             t!("Kalıcı olarak silinsin mi?"),
-            Some(format!("{what} {}", t!("geri alınamayacak şekilde silinecek."))),
+            Some(crate::i18n::delete_message(&what, true)),
             None,
             vec![
-                crate::prompt::Button::new(t!("Sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
+                crate::prompt::Button::new(crate::i18n::delete_action(true), crate::prompt::Kind::Danger, move |_, _, cx| {
                     let (items, view) = (items.clone(), view.clone());
                     let title = format!("{} {}", t!("Kalıcı olarak siliniyor:"), crate::i18n::items(items.len()));
                     crate::status_center::start_with(
@@ -636,10 +636,10 @@ impl FolderView {
         }
         crate::prompt::show(
             t!("Kalıcı olarak silinsin mi?"),
-            Some(format!("{what} {}", t!("geri alınamayacak şekilde silinecek."))),
+            Some(crate::i18n::delete_message(&what, true)),
             None,
             vec![
-                crate::prompt::Button::new(t!("Sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
+                crate::prompt::Button::new(crate::i18n::delete_action(true), crate::prompt::Kind::Danger, move |_, _, cx| {
                     let view = view.clone();
                     crate::status_center::delete_in_shell(cx, paths.clone(), move |cx| {
                         let _ = view.update(cx, |v, cx| v.refresh(cx));
@@ -925,7 +925,7 @@ impl FolderView {
                 Some(format!("{what} {}", t!("arşivden kalıcı olarak silinecek."))),
                 None,
                 vec![
-                    crate::prompt::Button::new(t!("Sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
+                    crate::prompt::Button::new(crate::i18n::delete_action(true), crate::prompt::Kind::Danger, move |_, _, cx| {
                         crate::archive_view::delete_inside(cx, archive.clone(), inners.clone());
                         Ok(())
                     }),
@@ -965,9 +965,9 @@ impl FolderView {
             crate::i18n::items(paths.len())
         };
         let (title, msg) = if permanent {
-            (t!("Kalıcı olarak silinsin mi?"), format!("{what} {}", t!("geri alınamayacak şekilde silinecek.")))
+            (t!("Kalıcı olarak silinsin mi?"), crate::i18n::delete_message(&what, true))
         } else {
-            (t!("Geri dönüşüm kutusuna taşınsın mı?"), format!("{what} {}", t!("geri dönüşüm kutusuna taşınacak.")))
+            (t!("Geri dönüşüm kutusuna taşınsın mı?"), crate::i18n::delete_message(&what, false))
         };
         let msg = if device { format!("{msg} {}", t!("An item named like a Windows device (such as \"nul\") cannot go to the Recycle Bin.")) } else { msg };
         crate::prompt::show(
@@ -975,7 +975,7 @@ impl FolderView {
             Some(msg),
             None,
             vec![
-                crate::prompt::Button::new(t!("Sil"), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
+                crate::prompt::Button::new(crate::i18n::delete_action(permanent), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
                     crate::status_center::delete(cx, paths.clone(), permanent);
                     Ok(())
                 }),

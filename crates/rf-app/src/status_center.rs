@@ -989,7 +989,7 @@ pub fn paste_virtual(cx: &mut App, dest: std::path::PathBuf, after: impl FnOnce(
                         let message = if clashes.len() == 1 {
                             format!("{}: {}", t!("Bu ad hedefte zaten var"), clashes[0])
                         } else {
-                            format!("{} {}", clashes.len(), t!("öğe hedefte zaten var"))
+                            crate::i18n::collision_count(clashes.len())
                         };
                         let labels = vec![
                             (t!("Değiştir").into(), crate::prompt::Kind::Primary),

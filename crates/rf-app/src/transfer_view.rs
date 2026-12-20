@@ -293,11 +293,11 @@ fn answer_buttons(ops: &Entity<Ops>, p: &Palette, v: &OpView) -> Vec<AnyElement>
     // one item only: keep both, the arriving one under a name the user types (discussion 1194)
     if one {
         let ops2 = ops.clone();
-        v_out.push(text_button(("q-as", id as usize), p, t!("Başka adla…"), false, move |window, cx| ask_name_for(&ops2, id, window, cx)));
+        v_out.push(text_button(("q-as", id as usize), p, crate::i18n::ar_or("تسمية", t!("Başka adla…")), false, move |window, cx| ask_name_for(&ops2, id, window, cx)));
     }
     v_out.extend([
         // the full list is the dialog's: opened here, in the window the click is in
-        text_button(("q-each", id as usize), p, t!("Seç…"), false, {
+        text_button(("q-each", id as usize), p, crate::i18n::ar_or("تفاصيل", t!("Seç…")), false, {
             let ops = ops.clone();
             move |window, cx| {
                 let w = window.window_handle();

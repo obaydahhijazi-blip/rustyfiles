@@ -412,7 +412,7 @@ impl Render for BulkRename {
                     h_flex()
                         .gap_3()
                         .child(field(t!("Desen"), &self.pattern, &p))
-                        .child(div().w(px(80.)).child(field(t!("Başlangıç"), &self.start, &p)))
+                        .child(div().w(px(80.)).child(field(crate::i18n::ar_or("رقم البداية", t!("Başlangıç")), &self.start, &p)))
                         .child(div().w(px(80.)).child(field(t!("Adım"), &self.step, &p))),
                 )
                 // the parts a pattern is made of, one click each (issue 435: a number, today's date, the dates of the file)
@@ -555,13 +555,17 @@ impl Render for BulkRename {
         .p_1p5();
 
         let status = if has_errors {
-            format!("{} {}", crate::i18n::items(self.errors.len()), t!("yeniden adlandırılamadı"))
+            if crate::i18n::arabic_ui() { format!("عدد العناصر التي تعذّرت إعادة تسميتها: {}", self.errors.len()) }
+            else { format!("{} {}", crate::i18n::items(self.errors.len()), t!("yeniden adlandırılamadı")) }
         } else if self.applying {
             t!("Uygulanıyor…").to_string()
         } else if conflicts > 0 {
-            format!("{conflicts} {}", t!("çakışma var, düzeltmeden uygulanamaz"))
+            if crate::i18n::arabic_ui() { format!("حلّ تعارضات الأسماء قبل التطبيق. عدد التعارضات: {conflicts}") }
+            else { format!("{conflicts} {}", t!("çakışma var, düzeltmeden uygulanamaz")) }
         } else {
-            format!("{} {}", crate::i18n::items(changed), t!("değişecek"))
+            if crate::i18n::arabic_ui() {
+                if changed == 0 { "لن يتغيّر أي اسم".to_string() } else { format!("عدد العناصر التي ستُعاد تسميتها: {changed}") }
+            } else { format!("{} {}", crate::i18n::items(changed), t!("değişecek")) }
         };
 
         let footer = h_flex()

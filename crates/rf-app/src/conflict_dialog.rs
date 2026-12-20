@@ -373,7 +373,7 @@ impl Render for ConflictView {
             c.and_then(|c| if dst { c.dst.parent() } else { c.src.parent() }).map(rf_core::history::display_name).unwrap_or_default()
         };
         let route = format!("{} → {}", place(self.list.first(), false), place(self.list.first(), true));
-        let title = if n == 1 { t!("Bu ad hedefte zaten var").to_string() } else { format!("{} {}", n, t!("öğe hedefte zaten var")) };
+        let title = if n == 1 { t!("Bu ad hedefte zaten var").to_string() } else { crate::i18n::collision_count(n) };
 
         // a single clash: both versions side by side under the title
         let single = (n == 1).then(|| {

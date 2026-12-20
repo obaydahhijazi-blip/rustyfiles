@@ -214,7 +214,7 @@ impl Render for ShelfView {
                     cx.emit(ShelfEvent::Transfer(Transfer::Move, items));
                 }
             })))
-            .child(Self::button("shelf-clear", crate::t!("Temizle"), L::Trash, &p, false).on_click(cx.listener(|this, _, _, cx| {
+            .child(Self::button("shelf-clear", crate::i18n::ar_or("إفراغ الرف", crate::t!("Temizle")), L::Trash, &p, false).on_click(cx.listener(|this, _, _, cx| {
                 this.shelf.clear();
                 cx.notify();
             })));

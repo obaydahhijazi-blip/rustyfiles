@@ -396,7 +396,7 @@ impl DesktopView {
             Some(msg),
             None,
             vec![
-                crate::prompt::Button::new(t!("Herkes için sil"), crate::prompt::Kind::Danger, move |_, _, cx| {
+                crate::prompt::Button::new(crate::i18n::ar_or(if to_bin { "نقل إلى السلة للجميع" } else { "حذف نهائي للجميع" }, t!("Herkes için sil")), crate::prompt::Kind::Danger, move |_, _, cx| {
                     if !own.is_empty() {
                         let permanent = permanent || !cx.global::<crate::settings::Settings>().delete_to_bin;
                         crate::status_center::delete(cx, own.clone(), permanent);
@@ -462,16 +462,16 @@ impl DesktopView {
         }
         let what = if paths.len() == 1 { format!("\"{}\"", rf_core::history::display_name(&paths[0])) } else { crate::i18n::items(paths.len()) };
         let (title, msg) = if permanent {
-            (t!("Kalıcı olarak silinsin mi?"), format!("{what} {}", t!("geri alınamayacak şekilde silinecek.")))
+            (t!("Kalıcı olarak silinsin mi?"), crate::i18n::delete_message(&what, true))
         } else {
-            (t!("Geri dönüşüm kutusuna taşınsın mı?"), format!("{what} {}", t!("geri dönüşüm kutusuna taşınacak.")))
+            (t!("Geri dönüşüm kutusuna taşınsın mı?"), crate::i18n::delete_message(&what, false))
         };
         crate::prompt::show(
             title,
             Some(msg),
             None,
             vec![
-                crate::prompt::Button::new(t!("Sil"), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
+                crate::prompt::Button::new(crate::i18n::delete_action(permanent), if permanent { crate::prompt::Kind::Danger } else { crate::prompt::Kind::Primary }, move |_, _, cx| {
                     crate::status_center::delete(cx, paths.clone(), permanent);
                     Ok(())
                 }),

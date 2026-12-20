@@ -90,7 +90,7 @@ pub(super) fn is_media_ext(ext: &str) -> bool {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct SelectionKey {
+pub(super) struct SelectionKey {
     generation: u64,
     entries_gen: u64,
     count: usize,
@@ -106,7 +106,7 @@ fn mix64(mut x: u64) -> u64 {
     x ^ (x >> 31)
 }
 
-fn selection_key(generation: u64, entries_gen: u64, selected: &HashSet<u32>, marquee: bool) -> SelectionKey {
+pub(super) fn selection_key(generation: u64, entries_gen: u64, selected: &HashSet<u32>, marquee: bool) -> SelectionKey {
     let mut xor_hash = 0u64;
     let mut sum_hash = 0u64;
     for &i in selected {

@@ -70,11 +70,10 @@ impl Lang {
         }
     }
 
-    /// Every language offered: Turkish, English, then the locale files, by name. Right-to-left
-    /// languages are left out until GPUI lays text out right to left (they draw reversed now).
+    /// Arabic has a scoped layout. Keep system detection and other RTL languages unchanged.
     pub fn all() -> Vec<Lang> {
         let mut v = vec![Lang::Tr, Lang::En];
-        let mut others: Vec<Lang> = (0..LOCALES.len() as u16).map(Lang::Other).filter(|l| !l.is_rtl()).collect();
+        let mut others: Vec<Lang> = (0..LOCALES.len() as u16).map(Lang::Other).filter(|l| !l.is_rtl() || l.code() == "ar").collect();
         others.sort_by_key(|l| l.native_name().to_lowercase());
         v.extend(others);
         v
@@ -245,6 +244,7 @@ pub fn set(lang: Lang) {
     ACTIVE.store(code, Ordering::Relaxed);
     rf_core::format::set_english(l != Lang::Tr);
     rf_core::format::set_relative_words(relative_words);
+    rf_core::format::set_relative_text(arabic_relative);
     // (the size names of the language, where it has its own: issue 283, "МБ instead of MB" in Russian)
     rf_core::format::set_units(match l {
         Lang::Other(_) => rf_core::format::units_for(l.code()),
@@ -439,6 +439,29 @@ pub fn pct(v: f32) -> String {
     }
 }
 
+pub(crate) fn arabic_ui() -> bool {
+    active().code() == "ar"
+}
+
+// Visual isolation is for the status label only. Paths and file data are never decorated.
+fn arabic_items(n: usize, selected: bool) -> String {
+    let count = match n {
+        0 => "لا عناصر".to_string(),
+        1 => "عنصر واحد".to_string(),
+        2 if selected => "عنصرين".to_string(),
+        2 => "عنصران".to_string(),
+        _ if (3..=10).contains(&(n % 100)) => format!("{n} عناصر"),
+        _ if (11..=99).contains(&(n % 100)) => format!("{n} عنصرًا"),
+        _ => format!("{n} عنصر"),
+    };
+    let label = match (selected, n) {
+        (true, 0) => "لم يُحدّد أي عنصر".to_string(),
+        (true, _) => format!("تم تحديد {count}"),
+        _ => count,
+    };
+    format!("\u{2067}{label}\u{2069}")
+}
+
 fn counted(n: usize, tr: &str, one: &str, other: &str, en_one: &str, en_other: &str) -> String {
     match active() {
         Lang::Tr | Lang::System => tr.replace("{n}", &n.to_string()),
@@ -451,12 +474,57 @@ fn counted(n: usize, tr: &str, one: &str, other: &str, en_one: &str, en_other: &
 
 /// "1 öğe" / "5 öğe" (Tr), "1 item" / "5 items" (En).
 pub fn items(n: usize) -> String {
+    if arabic_ui() { return arabic_items(n, false); }
     counted(n, "{n} öğe", "@items_one", "@items_other", "{n} item", "{n} items")
 }
 
 /// "3 öğe seçildi" / "3 items selected".
 pub fn items_selected(n: usize) -> String {
+    if arabic_ui() { return arabic_items(n, true); }
     counted(n, "{n} öğe seçildi", "@selected_one", "@selected_other", "{n} item selected", "{n} items selected")
+}
+
+/// Localise by function when a single source key serves unrelated controls.
+pub(crate) fn ar_or(ar: &'static str, other: &'static str) -> &'static str {
+    if arabic_ui() { ar } else { other }
+}
+
+pub(crate) fn delete_action(permanent: bool) -> &'static str {
+    ar_or(if permanent { "حذف نهائي" } else { "نقل إلى السلة" }, t("Sil"))
+}
+
+pub(crate) fn delete_message(what: &str, permanent: bool) -> String {
+    if arabic_ui() {
+        let how = if permanent { "ستُحذف العناصر المحدّدة نهائيًا. لا يمكن التراجع عن هذا الإجراء." }
+                  else { "ستُنقل العناصر المحدّدة إلى سلة المهملات." };
+        format!("{how}\n\u{2068}{what}\u{2069}")
+    } else {
+        let how = if permanent { t("geri alınamayacak şekilde silinecek.") } else { t("geri dönüşüm kutusuna taşınacak.") };
+        format!("{what} {how}")
+    }
+}
+
+pub(crate) fn collision_count(n: usize) -> String {
+    if arabic_ui() { format!("عدد الأسماء المتعارضة في الوجهة: {n}") }
+    else { format!("{} {}", n, t("öğe hedefte zaten var")) }
+}
+
+pub(crate) fn arabic_relative(kind: rf_core::format::Relative, n: i64) -> Option<String> {
+    use rf_core::format::Relative;
+    if !arabic_ui() { return None; }
+    let (one, two, few, many) = match kind {
+        Relative::Now => return Some("للتو".to_owned()),
+        Relative::Minute => ("دقيقة", "دقيقتين", "دقائق", "دقيقة"),
+        Relative::Hour => ("ساعة", "ساعتين", "ساعات", "ساعة"),
+        Relative::Day => ("يوم", "يومين", "أيام", "يومًا"),
+    };
+    Some(match n {
+        1 => format!("منذ {one}"),
+        2 => format!("منذ {two}"),
+        _ if (3..=10).contains(&(n % 100)) => format!("منذ {n} {few}"),
+        _ if n % 100 < 3 => format!("منذ {n} {one}"),
+        _ => format!("منذ {n} {many}"),
+    })
 }
 
 #[macro_export]
@@ -487,6 +555,61 @@ mod tests {
     }
 
     #[test]
+    fn arabic_catalogue_and_context() {
+        use rf_core::format::Relative::*;
+        set(Lang::from_code("ar"));
+        let source: Vec<serde_json::Value> = serde_json::from_str(include_str!("../locales/_source.json")).unwrap();
+        let expected: HashMap<String, String> = serde_json::from_str(include_str!("../locales/ar.json")).unwrap();
+        assert_eq!(source.len(), expected.len());
+        for row in source {
+            let k = row["key"].as_str().unwrap();
+            let id = row["id"].as_str().unwrap();
+            assert!(!expected[id].trim().is_empty());
+            assert_eq!(template(k), Some(expected[id].as_str()), "{id} {k}");
+        }
+        let now = chrono::Local::now().timestamp_millis();
+        rf_core::format::set_date_style(rf_core::format::DateStyle::Relative);
+        assert_eq!(rf_core::format::datetime(now - 120_000), "منذ دقيقتين");
+        assert_eq!(delete_action(true), "حذف نهائي");
+        assert_eq!(delete_action(false), "نقل إلى السلة");
+        let path = r"C:\Users\Design\صور\test.psd";
+        assert!(delete_message(path, true).contains(path));
+        assert!(delete_message(path, false).contains("سلة المهملات"));
+        assert!(!delete_message(path, true).contains("سلة المهملات"));
+        assert_eq!(collision_count(3), "عدد الأسماء المتعارضة في الوجهة: 3");
+        for (kind, n, s) in [(Now, 0, "للتو"), (Minute, 1, "منذ دقيقة"), (Minute, 2, "منذ دقيقتين"),
+            (Minute, 5, "منذ 5 دقائق"), (Hour, 2, "منذ ساعتين"), (Hour, 11, "منذ 11 ساعة"), (Day, 3, "منذ 3 أيام"), (Day, 100, "منذ 100 يوم"), (Day, 103, "منذ 103 أيام")] {
+            assert_eq!(arabic_relative(kind, n).as_deref(), Some(s));
+        }
+        assert_eq!(t("Sağdaki sekmeleri kapat"), "إغلاق التبويبات على اليمين");
+        assert_eq!(t("Soldaki sekmeleri kapat"), "إغلاق التبويبات على اليسار");
+        assert_eq!(t("Sağa döndür"), "تدوير لليمين");
+        assert_eq!(t("Sola döndür"), "تدوير لليسار");
+        assert_eq!(t("Yalnızca daha yenileri değiştir"), "الاستبدال إذا كان الوارد أحدث");
+        assert_eq!(t("Değiştirme"), "تاريخ التعديل");
+        assert_eq!(t("Sabitlemeyi kaldır"), "فكّ التثبيت");
+        set(Lang::En);
+        assert!(arabic_relative(Minute, 2).is_none());
+        assert_eq!(delete_action(true), "Delete");
+    }
+
+    #[test]
+    fn arabic_ui_covers_labels_and_counts() {
+        let lang = Lang::from_code("ar");
+        assert!(Lang::all().contains(&lang));
+        set(lang);
+        assert!(arabic_ui());
+        assert_eq!(t("Ayarlar"), "الإعدادات");
+        for (n, expected) in [(0, "لا عناصر"), (1, "عنصر واحد"), (2, "عنصران"), (5, "5 عناصر"), (12, "12 عنصرًا"), (100, "100 عنصر")] {
+            assert_eq!(items(n), format!("\u{2067}{expected}\u{2069}"));
+        }
+        assert!(items_selected(2).contains("تحديد عنصرين"));
+        set(Lang::En);
+        assert!(!arabic_ui());
+        assert_eq!(items(5), "5 items");
+    }
+
+    #[test]
     fn codes_round_trip_and_windows_tags_match() {
         assert_eq!(Lang::from_code("tr"), Lang::Tr);
         assert_eq!(Lang::from_code("en"), Lang::En);
@@ -497,7 +620,7 @@ mod tests {
         for l in Lang::all() {
             assert_eq!(Lang::from_code(l.code()), l);
             assert!(!l.native_name().is_empty());
-            assert!(!l.is_rtl());
+            assert!(!l.is_rtl() || l.code() == "ar");
         }
         assert_eq!(match_tag("ar-SA"), Lang::En);
         if let Some(i) = LOCALES.iter().position(|l| l.0 == "de-DE") {

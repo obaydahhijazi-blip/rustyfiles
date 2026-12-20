@@ -1840,7 +1840,7 @@ impl Render for QuickSearch {
                                     .rounded(theme::RADIUS_SM)
                                     .cursor_pointer()
                                     .hover(|s| s.bg(p.hover).text_color(p.text))
-                                    .child(t!("Temizle"))
+                                    .child(crate::i18n::ar_or("مسح سجل البحث", t!("Temizle")))
                                     .on_click(cx.listener(|this, _, _, cx| this.forget_recent(None, cx))),
                             ),
                     );

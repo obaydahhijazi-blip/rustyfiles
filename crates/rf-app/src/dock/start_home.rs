@@ -51,8 +51,8 @@ pub(super) fn rec_line(when: When, date: &str, w: Words) -> String {
     match when {
         When::Added => tr("Son eklenen").to_string(),
         When::Ago(Ago::Now) => tr("Az önce").to_string(),
-        When::Ago(Ago::Minutes(n)) => format!("{n} {} {}", tr("dk"), tr("önce")),
-        When::Ago(Ago::Hours(n)) => format!("{n} {} {}", tr("sa"), tr("önce")),
+        When::Ago(Ago::Minutes(n)) => crate::i18n::arabic_relative(rf_core::format::Relative::Minute, n as i64).unwrap_or_else(|| format!("{n} {} {}", tr("dk"), tr("önce"))),
+        When::Ago(Ago::Hours(n)) => crate::i18n::arabic_relative(rf_core::format::Relative::Hour, n as i64).unwrap_or_else(|| format!("{n} {} {}", tr("sa"), tr("önce"))),
         When::Ago(Ago::Yesterday) => tr("dün").to_string(),
         When::Ago(Ago::Date) => date.to_string(),
     }

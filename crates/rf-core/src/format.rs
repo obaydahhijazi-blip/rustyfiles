@@ -26,7 +26,13 @@ pub fn set_system_date(f: fn(&chrono::DateTime<Local>) -> Option<String>) {
 
 /// A local date and time as the system writes it, else "05.11.2026 13:45".
 fn local(dt: &chrono::DateTime<Local>) -> String {
-    SYSTEM_FORMAT.get().and_then(|f| f(dt)).unwrap_or_else(|| dt.format("%d.%m.%Y %H:%M").to_string())
+    let mut stamp = SYSTEM_FORMAT.get().and_then(|f| f(dt)).unwrap_or_else(|| dt.format("%d.%m.%Y %H:%M").to_string());
+    if UNITS.read().ok().is_some_and(|u| u.as_ref().is_some_and(|v| v.bytes == "بايت")) {
+        for (en, ar) in [("AM","ص"),("PM","م")] {
+            if stamp.ends_with(en) { stamp.truncate(stamp.len()-2); stamp.push_str(ar); }
+        }
+    }
+    stamp
 }
 
 /// A local date as the system writes it, else "05.11.2026".
@@ -103,6 +109,7 @@ pub fn units_for(code: &str) -> Option<Units> {
     const CYR_IEC: [&str; 5] = ["КиБ", "МиБ", "ГиБ", "ТиБ", "ПиБ"];
     // (exact codes: a Latin-script Serbian, "sr-Latn", must not get the Cyrillic names; the Mac's "sr" is Cyrillic)
     let (bytes, units, iec) = match code {
+        "ar" => return Some(Units { bytes: "بايت", units: LATIN, iec: LATIN_IEC, mark: '.' }),
         "ru-RU" | "ru" | "uk-UA" | "uk" | "be-BY" | "be" => ("байт", CYR, CYR_IEC),
         "bg" => ("байта", CYR, CYR_IEC),
         "sr-Cyrl" | "sr" => ("бајтова", CYR, CYR_IEC),
@@ -118,6 +125,14 @@ pub fn units_for(code: &str) -> Option<Units> {
 /// flag: `set_english` alone made every language but Turkish say "3 h ago". The function is asked for a template ("{n} min ago",
 /// "vor {n} Min.", "3 分钟前") and puts the number in where `{n}` stands.
 pub type RelativeWords = fn(Relative) -> &'static str;
+
+/// Optional complete phrases for languages whose unit and word order depend on n.
+pub type RelativeText = fn(Relative, i64) -> Option<String>;
+static RELATIVE_TEXT: std::sync::OnceLock<RelativeText> = std::sync::OnceLock::new();
+
+pub fn set_relative_text(f: RelativeText) {
+    let _ = RELATIVE_TEXT.set(f);
+}
 
 static RELATIVE_WORDS: std::sync::OnceLock<RelativeWords> = std::sync::OnceLock::new();
 
@@ -162,6 +177,9 @@ fn turkish_relative(kind: Relative) -> &'static str {
 /// A relative time with its number: "5 min ago", "az önce". The words come from [`set_relative_words`]; without it, English or
 /// Turkish by `en` (the flag `set_english` sets).
 fn relative(kind: Relative, n: i64, en: bool) -> String {
+    if let Some(text) = RELATIVE_TEXT.get().and_then(|f| f(kind, n)) {
+        return text;
+    }
     let template = match RELATIVE_WORDS.get() {
         Some(f) => f(kind),
         None if en => english_relative(kind),
@@ -191,6 +209,15 @@ fn size_in(bytes: u64, en: bool, decimal: bool, iec: bool, own: Option<&Units>) 
     if let Some(o) = own {
         let names = if iec { &o.iec } else { &o.units };
         units = [o.bytes, names[0], names[1], names[2], names[3], names[4]];
+    }
+    if units[0] == "بايت" && (bytes as f64) < base {
+        let kb = bytes as f64 / base;
+        let number = if bytes == 0 { "0".to_owned() } else if kb < 0.01 || kb >= 0.995 {
+            format!("{kb:.3}")
+        } else {
+            format!("{kb:.2}")
+        };
+        return format!("{number} {}", units[1]);
     }
     if (bytes as f64) < base {
         // ("1 byte", not "1 bytes")
@@ -238,6 +265,16 @@ fn size_in(bytes: u64, en: bool, decimal: bool, iec: bool, own: Option<&Units>) 
 #[cfg(test)]
 mod units_tests {
     use super::{size_in, units_for};
+
+    #[test]
+    fn arabic_compact_sizes() {
+        let ar = units_for("ar").unwrap();
+        let show = |n| size_in(n, true, false, false, Some(&ar));
+        for (n, expected) in [(0,"0 KB"), (1,"0.001 KB"), (512,"0.50 KB"), (1023,"0.999 KB"), (1024,"1.00 KB"), (1<<20,"1.00 MB"), (1<<30,"1.00 GB"), (1<<40,"1.00 TB")] {
+            assert_eq!(show(n), expected);
+        }
+        assert_eq!(size_in(500, true, true, false, Some(&ar)), "0.50 KB");
+    }
 
     #[test]
     fn a_cyrillic_language_has_its_own_size_names_and_comma() {
