@@ -190,6 +190,21 @@ pub fn follow_system_appearance(cx: &mut App) {
 }
 
 /// Keeps gpui-component widgets (inputs, menus) in the same light/dark mode as our palette.
+pub(crate) const SYSTEM_FACE: &str = "@windows-message-font";
+
+pub(crate) fn system_face() -> String {
+    use windows::Win32::UI::WindowsAndMessaging::{NONCLIENTMETRICSW, SPI_GETNONCLIENTMETRICS, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SystemParametersInfoW};
+    let mut m = NONCLIENTMETRICSW { cbSize: std::mem::size_of::<NONCLIENTMETRICSW>() as u32, ..Default::default() };
+    // SAFETY: this synchronous call fills a writable NONCLIENTMETRICSW of cbSize bytes.
+    if unsafe { SystemParametersInfoW(SPI_GETNONCLIENTMETRICS, m.cbSize, Some(std::ptr::addr_of_mut!(m).cast()), SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0)) }.is_ok() {
+        let face = m.lfMessageFont.lfFaceName;
+        let end = face.iter().position(|&c| c == 0).unwrap_or(face.len());
+        let name = String::from_utf16_lossy(&face[..end]);
+        if !name.trim().is_empty() { return name; }
+    }
+    "Segoe UI".to_string()
+}
+
 pub fn apply_component_theme(cx: &mut App) {
     use gpui_kit::component::theme::{Theme, ThemeMode};
     match cx.global::<Settings>().theme {
@@ -228,8 +243,21 @@ pub fn apply_component_theme(cx: &mut App) {
         let s = cx.global::<Settings>();
         s.windows_file_explorer_theme && s.explorer_metrics
     };
+    // Load the bundled font inside this app only, once per UI thread.
+    if crate::i18n::arabic_ui() {
+        thread_local! { static LOADED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+        LOADED.with(|ready| {
+            if !ready.get() {
+                let font: &'static [u8] = include_bytes!("../arabic-font/Alexandria.ttf");
+                if cx.text_system().add_fonts(vec![std::borrow::Cow::Borrowed(font)]).is_ok() {
+                    ready.set(true);
+                }
+            }
+        });
+    }
     crate::themes::prepare_font(cx);
     if let Some(f) = crate::themes::font().or_else(|| cx.global::<Settings>().font.clone()) {
+        let f = if f == SYSTEM_FACE { system_face() } else { f };
         // the built-in Inal Sans is loaded only when it is the chosen font
         crate::ui_font::prepare(&f, cx);
         Theme::update(cx, |t| t.font_family = f.into());

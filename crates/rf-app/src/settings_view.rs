@@ -243,7 +243,7 @@ fn selectable(id: String, text: &str) -> AnyElement {
 /// A setting's description: whole when short or when it fits in two lines, else cut (`desc_cut`) with "More" after it, which opens
 /// or closes the rest. A setting a search result was picked for shows its description whole.
 fn desc_view(p: &Palette, title: &str, desc: SharedString) -> AnyElement {
-    let text = div().text_xs().text_color(p.text_secondary);
+    let text = div().when(crate::i18n::active().is_rtl(), |d| d.flex().items_start()).text_xs().text_color(p.text_secondary);
     let Some(at) = desc_cut(&desc).filter(|_| !never_cut(title)) else {
         return text.child(selectable(format!("desc-text-{title}"), &desc)).into_any_element();
     };
@@ -977,7 +977,7 @@ pub(crate) fn card_body_marked(p: &Palette, icon: L, title: SharedString, experi
                                 .items_center()
                                 // (the title wraps inside the words' room: a long one, as the dock's ignored-apps row has, otherwise
                                 // stands on one line under the control and off the card, issue 3554)
-                                .child(div().flex_1().min_w_0().whitespace_normal().text_sm().child(title.clone()))
+                                .child(div().when(!crate::i18n::active().is_rtl(), |d| d.flex_1()).min_w_0().whitespace_normal().text_sm().child(title.clone()))
                                 .when(experimental, |r| r.child(experimental_pill(p))),
                         )
                         .children(desc.map(|d| desc_view(p, &title, d))),
@@ -1518,7 +1518,7 @@ pub fn render(p: &Palette, window: &mut Window, cx: &mut App, lens_owner: bool, 
                                     .size_full(),
                                 )
                                 .children(path)
-                                .child(div().pb_2().text_xl().font_weight(FontWeight::SEMIBOLD).child(title))
+                                .child(div().when(crate::i18n::active().is_rtl(), |d| d.flex()).pb_2().text_xl().font_weight(FontWeight::SEMIBOLD).child(title))
                                 .children(body),
                         )
                     },
@@ -4099,17 +4099,36 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     })));
     // font (issue 45: any font installed on this PC, like macOS SettingsAppearance)
     let current_font = s.font.clone().unwrap_or_default();
-    let font_label = if current_font.is_empty() { t!("Varsayılan").to_string() } else { current_font.clone() };
+    let face_label = |f: &str| match f {
+        "Alexandria" if crate::i18n::arabic_ui() => "خط البرنامج".to_string(),
+        settings::SYSTEM_FACE => "خط ويندوز".to_string(),
+        "" => t!("Varsayılan").to_string(),
+        _ => f.to_string(),
+    };
+    if crate::i18n::arabic_ui() {
+        let system = current_font == settings::SYSTEM_FACE;
+        let hint = format!("خط ويندوز \u{2066}{}\u{2069}، وخط البرنامج \u{2066}Alexandria\u{2069}", settings::system_face());
+        v.push((ag(AppearanceGroup::Text), card(
+            p, L::Type, "استخدام خط ويندوز", Some(&hint),
+            switch("system-face", p, system, move |_, cx| {
+                settings::update(cx, |s| s.font = Some(if system { "Alexandria" } else { settings::SYSTEM_FACE }.to_string()));
+            }),
+        )));
+    }
+    let font_label = face_label(&current_font);
     v.push((ag(AppearanceGroup::Text), card(
         p,
         L::Type,
         t!("Yazı tipi"),
         None,
         select_box("font", p, font_label, move |cx| {
-            std::iter::once(String::new())
-                .chain(font_choices(cx))
+            let ar = crate::i18n::arabic_ui();
+            let mut list = if ar { vec!["Alexandria".to_string(), settings::SYSTEM_FACE.to_string()] } else { vec![] };
+            list.push(String::new());
+            list.extend(font_choices(cx).into_iter().filter(|f| !ar || f != "Alexandria"));
+            list.into_iter()
                 .map(|f| {
-                    let label = if f.is_empty() { t!("Varsayılan").to_string() } else { f.clone() };
+                    let label = face_label(&f);
                     let sel = f == current_font;
                     let built_in = f == crate::ui_font::INAL_SANS;
                     let choice = Choice::new(label, sel, move |_, cx| {
@@ -7258,6 +7277,7 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
     };
     let mut v = vec![
         about_wordmark(p),
+        div().text_sm().text_color(p.text).child("تعريب obaydah.graphics").into_any_element(),
         card(
             p,
             L::FolderOpen,

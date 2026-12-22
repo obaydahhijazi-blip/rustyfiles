@@ -38,16 +38,24 @@ const FILES: &[&str] = &[include_str!("../whats_new/1.3.3.toml")];
 
 const NOTES_URL: &str = "https://github.com/gelenmedya/rustyfiles/releases/tag/v";
 
-/// A text in both languages.
+/// A release note with optional Arabic copy.
 #[derive(Debug, Deserialize)]
 pub struct Text {
     pub en: String,
     pub tr: String,
+    #[serde(default)]
+    pub ar: Option<String>,
 }
 
 impl Text {
     fn shown(&self, turkish: bool) -> &str {
-        if turkish { &self.tr } else { &self.en }
+        if turkish {
+            &self.tr
+        } else if crate::i18n::arabic_ui() {
+            self.ar.as_deref().unwrap_or(&self.en)
+        } else {
+            &self.en
+        }
     }
 }
 
@@ -446,8 +454,8 @@ mod tests {
     fn page(version: &str) -> Release {
         Release {
             version: version.into(),
-            title: Text { en: "t".into(), tr: "t".into() },
-            subtitle: Text { en: "s".into(), tr: "s".into() },
+            title: Text { en: "t".into(), tr: "t".into(), ar: None },
+            subtitle: Text { en: "s".into(), tr: "s".into(), ar: None },
             cards: Vec::new(),
         }
     }
@@ -539,6 +547,14 @@ mod tests {
             let k = entrance(i as f32 / 100.0, 2);
             assert!(k >= last);
             last = k;
+        }
+    }
+
+    #[test]
+    fn arabic_release_notes_cover_every_card() {
+        let page = releases().iter().find(|r| r.version == "1.3.3").unwrap();
+        for text in [&page.title, &page.subtitle].into_iter().chain(page.cards.iter().flat_map(|c| [&c.title, &c.text])) {
+            assert!(text.ar.as_deref().is_some_and(|s| s.chars().any(|ch| ('ء'..='ي').contains(&ch))), "{}", text.en);
         }
     }
 

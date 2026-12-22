@@ -1,15 +1,17 @@
 # The "What's new" page of 1.3.3 (src/whats_new.rs). One file per release; a new file is listed in `FILES` there.
 # `icon` is a name from the `icon_named` table in whats_new.rs; `action` (optional) is a Settings page the card links to
 # (`action_place` in whats_new.rs). Every text has an English and a Turkish side; the page shows Turkish when the interface is
-# Turkish and English otherwise.
+# Turkish, Arabic for Arabic, and English otherwise.
 version = "1.3.3"
 
 [title]
 en = "What's new in 1.3.3"
+ar = "ما الجديد في الإصدار 1.3.3؟"
 tr = "1.3.3'te neler yeni"
 
 [subtitle]
 en = "Snow on the desktop, a softer selection, a Dock that can touch the screen edge, and right-to-left languages."
+ar = "ثلوج على سطح المكتب وتحديد بحواف مستديرة وشريط تطبيقات يلامس حافة الشاشة ودعم اللغات المكتوبة من اليمين إلى اليسار."
 tr = "Masaüstüne kar, daha yumuşak bir seçim çerçevesi, ekran kenarına yaslanabilen Dock ve sağdan sola diller."
 
 [[card]]
@@ -17,9 +19,11 @@ icon = "snowflake"
 action = "seasonal"
 [card.title]
 en = "Snow on the desktop"
+ar = "ثلوج على سطح المكتب"
 tr = "Masaüstüne kar yağıyor"
 [card.text]
 en = "In season, snow falls over the wallpaper of rustyfiles' desktop, behind the icons. Sliders set how many flakes, how big, how fast and how far they sway."
+ar = "يتساقط الثلج في موسمه فوق خلفية سطح المكتب وخلف الأيقونات. يمكنك ضبط عدد الرقاقات وحجمها وسرعتها وتمايلها."
 tr = "Mevsimi gelince rustyfiles'ın masaüstünde duvar kâğıdının üzerine, simgelerin arkasına kar yağıyor. Kar tanesi sayısını, boyutunu, düşme hızını ve yana salınımını sürgülerle ayarlıyorsunuz."
 
 [[card]]
@@ -27,18 +31,22 @@ icon = "move-vertical"
 action = "dock"
 [card.title]
 en = "The Dock can touch the screen edge"
+ar = "شريط التطبيقات عند حافة الشاشة"
 tr = "Dock ekran kenarına yaslanabiliyor"
 [card.text]
 en = "A new setting chooses how far the Dock floats from its edge. At Flush it stands against the screen edge, so a pointer thrown to the very edge lands on it."
+ar = "يمكنك ضبط المسافة بين الشريط وحافة الشاشة. اختر «ملاصق للحافة» لتصل إلى الشريط بمجرد تحريك المؤشر إلى طرف الشاشة."
 tr = "Dock'un ekran kenarından ne kadar uzakta duracağını artık siz seçiyorsunuz. Seçeneklerden biri (Flush) Dock'u kenara yaslıyor; imleci ekranın en ucuna attığınızda doğrudan Dock'a denk geliyor."
 
 [[card]]
 icon = "pointer"
 [card.title]
 en = "A rounded selection on the desktop"
+ar = "تحديد بحواف مستديرة"
 tr = "Masaüstünde yuvarlak seçim çerçevesi"
 [card.text]
 en = "Dragging a selection on the desktop draws a rounded rectangle in your accent colour, and it fades out when you let go."
+ar = "عند السحب على سطح المكتب يظهر مستطيل بحواف مستديرة بلون التمييز، ويتلاشى عند إفلات زر الفأرة."
 tr = "Masaüstünde seçim çerçevesi çekerken köşeleri yuvarlak, vurgu renginde bir dikdörtgen çiziliyor; bıraktığınızda yavaşça sönüyor."
 
 [[card]]
@@ -46,9 +54,11 @@ icon = "refresh"
 action = "about"
 [card.title]
 en = "Update channels"
+ar = "قنوات التحديث"
 tr = "Güncelleme kanalları"
 [card.text]
 en = "Choose Stable, Canary or Nightly in Settings. Stable takes published releases only and Canary also takes the betas before a release. Nightly is for daily builds from main, which can break; until those are published it takes what Canary takes."
+ar = "اختر القناة المستقرة للإصدارات المنشورة أو Canary لتلقّي النسخ التجريبية أيضاً. تضيف Nightly نسخاً يومية قد تكون غير مستقرة، وتتبع Canary إلى أن يبدأ نشر النسخ اليومية."
 tr = "Ayarlar'dan Kararlı, Canary ya da Nightly kanalını seçebilirsiniz. Kararlı yalnızca yayınlanan sürümleri alır, Canary yayından önce betaları da alır. Nightly ana daldan günlük yapılar içindir ve bunlar bozulabilir; bu yapılar yayınlanana kadar Canary'nin aldıklarını alır."
 
 [[card]]
@@ -56,16 +66,20 @@ icon = "languages"
 action = "language"
 [card.title]
 en = "Right-to-left layout"
+ar = "واجهة من اليمين إلى اليسار"
 tr = "Sağdan sola yerleşim"
 [card.text]
 en = "Arabic, Hebrew and Persian (marked beta in the language list) now lay the windows out from the right. The layout is new, so some places may still read left to right."
+ar = "تبدأ النوافذ الآن من اليمين عند اختيار العربية أو العبرية أو الفارسية. لا يزال هذا الدعم تجريبياً، وقد تظهر بعض العناصر من اليسار إلى اليمين."
 tr = "Arapça, İbranice ve Farsça (dil listesinde beta olarak işaretli) artık pencereleri sağdan başlayarak diziyor. Yerleşim yeni olduğundan bazı yerler hâlâ soldan sağa okunabilir."
 
 [[card]]
 icon = "keyboard"
 [card.title]
 en = "Ctrl+Enter shows a file in DirectLook"
+ar = "معاينة الملفات باستخدام Ctrl+Enter"
 tr = "Ctrl+Enter dosyayı DirectLook'ta gösteriyor"
 [card.text]
 en = "With the cursor on a file, Ctrl+Enter shows it in DirectLook, whatever program Enter would open it with."
+ar = "حدّد ملفاً واضغط Ctrl+Enter لعرضه في DirectLook مهما كان التطبيق الافتراضي لفتحه."
 tr = "İmleç bir dosyanın üzerindeyken Ctrl+Enter, Enter'ın hangi programı açacağından bağımsız olarak dosyayı DirectLook'ta gösteriyor."

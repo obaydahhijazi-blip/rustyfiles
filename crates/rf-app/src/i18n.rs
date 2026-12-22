@@ -3,6 +3,8 @@
 
 pub use rf_i18n::*;
 
+pub(crate) fn arabic_ui() -> bool { active().code() == "ar" }
+
 /// Sets the UI language (see [`rf_i18n::set`]). The shared crates' own texts (errors of file operations and archives) go through
 /// the same translations (issue 1225); rf-i18n reaches rf-core itself, and rf-win and rf-archive are handed the function here.
 pub fn set(lang: Lang) {

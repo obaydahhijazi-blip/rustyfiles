@@ -344,6 +344,10 @@ fn table(i: u16) -> Option<&'static HashMap<u32, &'static str>> {
             log::warn!("i18n: {} unreadable: {e}", LOCALES[i as usize].0);
             HashMap::new()
         });
+        let mut raw = raw;
+        if LOCALES[i as usize].0 == "ar" {
+            raw.extend(serde_json::from_str::<HashMap<String, String>>(include_str!("arabic-local.json")).expect("Arabic corrections"));
+        }
         raw.into_iter()
             .filter_map(|(k, v)| Some((u32::from_str_radix(&k, 16).ok()?, &*Box::leak(v.into_boxed_str()))))
             .collect()
@@ -501,11 +505,17 @@ fn counted(n: usize, tr: &str, one: &str, other: &str, en_one: &str, en_other: &
 
 /// "1 öğe" / "5 öğe" (Tr), "1 item" / "5 items" (En).
 pub fn items(n: usize) -> String {
+    if n == 2 && active().code() == "ar" && let Some(two) = template("@items_two") {
+        return two.to_owned();
+    }
     counted(n, "{n} öğe", "@items_one", "@items_other", "{n} item", "{n} items")
 }
 
 /// "3 öğe seçildi" / "3 items selected".
 pub fn items_selected(n: usize) -> String {
+    if n == 2 && active().code() == "ar" && let Some(two) = template("@selected_two") {
+        return two.to_owned();
+    }
     counted(n, "{n} öğe seçildi", "@selected_one", "@selected_other", "{n} item selected", "{n} items selected")
 }
 
@@ -751,6 +761,8 @@ mod tests {
             assert_eq!(items(n), shown, "{code}");
         }
         set(Lang::from_code("ar"));
+        assert_eq!(items(2), "عنصران");
+        assert_eq!(items_selected(2), "تم تحديد عنصرين");
         assert_eq!(items_selected(25), "تم تحديد 25 عنصر");
         assert_eq!(items_selected(4), "تم تحديد 4 عناصر");
         // the singular text is shown with other numbers too, so the number has to be in it in every language
