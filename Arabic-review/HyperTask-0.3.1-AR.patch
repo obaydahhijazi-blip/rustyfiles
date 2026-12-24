@@ -1,0 +1,1231 @@
+diff --git a/locales/ar.json b/locales/ar.json
+new file mode 100644
+index 0000000..ab8dc5a
+--- /dev/null
++++ b/locales/ar.json
+@@ -0,0 +1,396 @@
++{
++ "11851962": "إنهاء الشجرة",
++ "18000261": "مقاس",
++ "41048996": "لم تتم القراءة",
++ "49815179": "جارٍ البدء",
++ "63202245": "غ.بت/ث",
++ "64800830": "العمليات المنتهية: {n}",
++ "70939138": "عنوان IPv6",
++ "72402638": "متاحة",
++ "99179537": "أخطاء الصفحات",
++ "df5df2ba": "العمليات",
++ "8f517045": "الأداء",
++ "fd7ac1b2": "تطبيقات بدء التشغيل",
++ "63b30055": "الخدمات",
++ "3c2510a9": "المعالج",
++ "58f879ce": "الذاكرة",
++ "6974ad65": "الشبكة",
++ "8a160835": "معالج الرسومات",
++ "7abbaece": "لا توجد بيانات",
++ "0a6b8020": "السرعة",
++ "26dc13d9": "مدة التشغيل",
++ "4773e11d": "قيد الاستخدام",
++ "66aef439": "ملتزم بها",
++ "2c905533": "مخزّنة مؤقتًا",
++ "af0aa000": "قبل {n} ث",
++ "853c44e3": "تشغيل كمسؤول",
++ "b09bda2a": "مسؤول",
++ "c9123c8f": "أُلغي التشغيل كمسؤول",
++ "80368e83": "جارٍ جمع البيانات…",
++ "cdbb6440": "العمليات: {n}",
++ "3ff86164": "مؤشرات الترابط: {n}",
++ "0e3befc5": "HyperTask: المعالج {cpu}، الذاكرة {memory}",
++ "ebed144f": "لم تصل بيانات جديدة منذ {n} ث. استجابة النظام بطيئة",
++ "d94486dd": "جُمعت البيانات خلال {n} مللي ثانية",
++ "0fe07306": "الاسم",
++ "e01590fa": "الإدخال والإخراج",
++ "b8ba4df4": "عمليات القراءة والكتابة في الثانية عبر الملفات والأجهزة والأنابيب، بما فيها عمليات القرص",
++ "14ffc1f7": "بحث بالاسم أو معرّف العملية",
++ "29b88876": "لعرض حركة الشبكة لكل عملية، اختر «تشغيل كمسؤول» أسفل الشريط الجانبي. المجموع أعلاه يشمل الجهاز بأكمله.",
++ "8d2937a1": "قائمة",
++ "edb780f5": "شجرة",
++ "af6ee494": "حسب النوع",
++ "b3221656": "التطبيقات ({n})",
++ "aea98233": "عمليات الخلفية ({n})",
++ "e1bdf81c": "عمليات ويندوز ({n})",
++ "5bc08dc6": "الموقع",
++ "d1ea6ef8": "فتح موقع الملف",
++ "70694d41": "إنهاء شجرة العمليات",
++ "26fa1683": "إنهاء المهمة",
++ "8dba14e5": "إنهاء جميع عمليات التطبيق",
++ "ac17e51b": "وضع الكفاءة",
++ "3134456c": "البحث على الإنترنت",
++ "81c809fc": "خصائص",
++ "1b4b5872": "تعذّر تغيير وضع الكفاءة لـ«{name}» بسبب {why}.",
++ "66de7a09": "الوصف",
++ "005ef20f": "الحالة",
++ "0574902c": "المجموعة",
++ "867372ff": "بحث بالاسم أو الوصف أو معرّف العملية",
++ "452925ec": "قيد التشغيل",
++ "3c1ab6c9": "جارٍ الإيقاف",
++ "de281feb": "متوقفة مؤقتًا",
++ "863f19ee": "متوقفة",
++ "0ae8097f": "بدء",
++ "4b7f7705": "إيقاف",
++ "2f44ed8c": "إعادة تشغيل",
++ "9aaa1da7": "فتح الخدمات",
++ "82ec65c7": "تعذّر تغيير «{name}» بسبب {why}.",
++ "cc99e742": "لم تتوقف الخدمة خلال 30 ثانية",
++ "cf93764a": "إنهاء",
++ "35afca3b": "إلغاء",
++ "cdfa6183": "ستفقد البيانات غير المحفوظة في هذه البرامج.",
++ "fe0ac5a5": "انتهت العمليات بالفعل",
++ "592b40a1": "أعد تشغيل HyperTask كمسؤول من الزر أسفل الشريط الجانبي.",
++ "16b563a1": "انتهت «{name}» بالفعل",
++ "61505c12": "هل تريد إنهاء «{name}» (المعرّف {pid})؟",
++ "ccd41308": "هل تريد إنهاء كل عمليات «{name}» وعددها {n}؟",
++ "6718721a": "هل تريد إنهاء «{name}» والعمليات التابعة لها (المجموع {n})؟",
++ "36ea6aa6": "تعذّر إنهاء «{name}» بسبب {why}.",
++ "43e40a92": "لا تزال قيد التشغيل: {n}.",
++ "1bcc61b3": "انتهت: {n}.",
++ "2c40586e": "مسار «{name}» مخفي. تتطلب قراءته صلاحيات المسؤول في ويندوز",
++ "b5456ca5": "تعذّر فتح مستكشف الملفات بسبب {err}",
++ "acef80b5": "انتهت العملية بالفعل",
++ "ca823b46": "انتهت العملية وأصبح معرّفها يخص عملية أخرى",
++ "e2bf1cf8": "رُفض الوصول. يلزم توفر صلاحيات المسؤول",
++ "bd6bd470": "عملية نظام يؤدي إنهاؤها إلى توقف ويندوز",
++ "c70bfb85": "بايت",
++ "24eeacd8": "ك.ب",
++ "44dfd4ae": "م.ب",
++ "5cd0efec": "غ.ب",
++ "5ed1fbd7": "/ث",
++ "5df19db1": "ك.بت/ث",
++ "b570d18b": "م.بت/ث",
++ "ab02b470": "غيغاهرتز",
++ "e8064e9c": "وقت النشاط",
++ "ebae85a3": "السرعة الأساسية",
++ "1cba616d": "المقابس",
++ "2e4e3917": "الأنوية",
++ "936422b1": "المعالجات المنطقية",
++ "f3a0f114": "المحاكاة الافتراضية",
++ "9c86e43e": "مفعّل",
++ "bfce9925": "معطّل",
++ "c9c4e988": "ذاكرة التخزين المؤقت L1",
++ "945eb071": "ذاكرة التخزين المؤقت L2",
++ "ce0fe012": "ذاكرة التخزين المؤقت L3",
++ "dae32cb3": "الفتحات المستخدمة",
++ "4512d6a6": "عامل الشكل",
++ "5710eb2f": "ذاكرة الرسومات المخصصة",
++ "28bb7a21": "ذاكرة الرسومات المشتركة",
++ "7e69cb7f": "إصدار برنامج التشغيل",
++ "bb185583": "نوع الاتصال",
++ "5c0fdb16": "سرعة الارتباط",
++ "ea8fd249": "قرص النظام",
++ "666490a9": "السعة",
++ "d155d06d": "النوع",
++ "71f1597a": "سرعة القراءة",
++ "2400e6df": "سرعة الكتابة",
++ "29a22bd4": "متوسط زمن الاستجابة",
++ "b3a43630": "نعم",
++ "61e6be1a": "لا",
++ "230930ad": "{n} مللي ثانية",
++ "944b06f4": "القرص {n}",
++ "1aefbf34": "المحوّل",
++ "92153d72": "عنوان IPv4",
++ "bdbbc102": "{n} مليون نقلة/ث",
++ "de63bbab": "{used} من {total}",
++ "5cf817d2": "المستلم",
++ "e28dfb9f": "المرسل",
++ "3b67c05e": "المقابض: {n}",
++ "0016ab68": "قياسي",
++ "e9702c15": "طي الشريط الجانبي",
++ "357e3b5e": "توسيع الشريط الجانبي",
++ "e68d9f29": "الأولوية",
++ "b1dd9521": "منخفضة",
++ "b65d64a0": "تسرّب محتمل: عدد غير معتاد من المقابض المفتوحة",
++ "6cc493ca": "تسرّب محتمل: عدد المقابض في ازدياد مستمر",
++ "73569a63": "تسرّب محتمل: عمليات تابعة كثيرة",
++ "83941d61": "تسرّب محتمل: عمليات خاملة متبقية",
++ "337fe0b3": "استخدام وضع الكفاءة دائمًا لهذا التطبيق",
++ "45aa17b3": "خاملة",
++ "c890f625": "أقل من العادية",
++ "58de2772": "عادية",
++ "7f711ecd": "أعلى من العادية",
++ "be0a061d": "عالية",
++ "bbd3807d": "تعذّر تغيير أولوية «{name}» بسبب {why}.",
++ "71b51c7d": "عدد العمليات التي تغيّرت أولويتها: {n}",
++ "ebda8468": "المحدّد: {n}",
++ "003e5d8d": "إنهاء المهام المحددة",
++ "a759c9d5": "هل تريد إنهاء الصفوف المحددة وعددها {rows} (إجمالي العمليات {n})؟",
++ "865e0be8": "هل تريد إنهاء الصفوف المحددة وعددها {rows} والعمليات التابعة لها (المجموع {n})؟",
++ "19bf7291": "تم تخطّي {n} من العمليات المحمية.",
++ "aeba40c4": "القرص",
++ "9c7564a1": "↓ {rx}  ↑ {tx}",
++ "25d682d2": "ذاكرة الرسومات المستخدمة: {used}",
++ "c409e280": "فرز الجدول حسب {name}",
++ "7c94bfff": "فتح {name} في صفحة الأداء",
++ "5cc245c7": "فرز مباشر",
++ "ab9f2376": "الفرز معلّق",
++ "8a88b022": "تبقى الصفوف في مكانها أثناء تحريك المؤشر فوقها، ويُستأنف الفرز عند توقفه.",
++ "0ec24245": "التفاصيل",
++ "e9260901": "إغلاق التفاصيل",
++ "c05b91ca": "اسحب لتغيير الحجم. انقر مرتين لاستعادة العرض المعتاد.",
++ "c8c0c44e": "هذا الكمبيوتر",
++ "dfc1d0bb": "الهوية",
++ "9564a892": "الموارد",
++ "ed3c96b0": "الأعضاء",
++ "4f1f0daa": "الإجماليات",
++ "eb66e456": "المسار",
++ "254b47fc": "سطر الأوامر",
++ "9b22be74": "المالك",
++ "c156ee1d": "العملية الأم",
++ "03d66880": "المقابض",
++ "23244ec6": "مؤشرات الترابط",
++ "4b2c10e7": "البايتات الخاصة",
++ "88ba4144": "ملف ترحيل الصفحات",
++ "4f0befe5": "القراءة",
++ "665c79fc": "الكتابة",
++ "6aad8485": "جارٍ القراءة…",
++ "dcf35875": "غير متاح",
++ "4c5d554b": "{name} (المعرّف {pid})",
++ "6223dfe4": "المعرّف {pid} (انتهت)",
++ "795012ee": "عدد العمليات: {n}",
++ "5f38871b": "و{n} أخرى",
++ "ee34b4aa": "نسخ التفاصيل",
++ "a1f12244": "نسخ المواصفات",
++ "3d9e67f7": "تم النسخ إلى الحافظة",
++ "f51ca3b5": "بحث في الأوامر والعمليات والخدمات",
++ "c5dece3e": "لا توجد نتائج لـ«{query}»",
++ "3525e811": "↑ ↓ للاختيار · Enter للتنفيذ · Tab للإجراءات · Esc للإغلاق",
++ "e83d9196": "صفحة",
++ "0a77a91f": "إجراء",
++ "0a3d6d1a": "عملية",
++ "b643c704": "خدمة",
++ "90d63c56": "عرض في العمليات",
++ "bfb76429": "عرض في الخدمات",
++ "d1793a30": "إيقاف تحديث القيم مؤقتًا",
++ "31f06ca0": "استئناف تحديث القيم",
++ "dc152062": "عرض التفاصيل",
++ "8aa23e3f": "إخفاء التفاصيل",
++ "804eac5a": "بحث في هذه الصفحة",
++ "b464e821": "اضغط مطولًا على Ctrl",
++ "a0fe0d27": "لم تعد «{name}» في القائمة",
++ "32fa044b": "لا توجد عمليات تطابق «{query}»",
++ "60a5042e": "لا توجد خدمات تطابق «{query}»",
++ "5a13e946": "مسح البحث",
++ "afdba312": "لم يُعثر على خدمات",
++ "213e90fa": "إعادة المحاولة",
++ "60fb18b0": "تعذّرت قراءة الخدمات بسبب {why}",
++ "d91d1c35": "قائمة الخدمات بطيئة الاستجابة",
++ "7d11d120": "لم يستجب ويندوز بعد",
++ "7960de1c": "الذاكرة الملتزم بها",
++ "8d635a20": "قراءة القرص",
++ "3227741b": "كتابة القرص",
++ "ea156fdc": "الأعمدة",
++ "a59f79fb": "إعادة ضبط الأعمدة",
++ "32a24747": "تعذّر حفظ القاعدة بسبب {why}",
++ "16b08314": "إزالة القاعدة لا تلغي ما طُبّق على عملية قيد التشغيل",
++ "9f999e80": "يفتح HyperTask من أي مكان",
++ "da922ee0": "مفتاح الاختصار",
++ "d74fa525": "مفتاح الاختصار: {key}",
++ "42eae5ea": "اضغط Ctrl وAlt مع حرف أو رقم أو مفتاح من F1 إلى F12 لفتح HyperTask. سيُضاف الاختصار إلى قائمة ابدأ ليعمل حتى عندما يكون التطبيق مغلقًا.",
++ "43fa43db": "اضغط المفاتيح…",
++ "4c6de666": "استخدم Ctrl وAlt مع حرف أو رقم أو مفتاح من F1 إلى F12",
++ "6f400461": "يستخدم برنامج آخر الاختصار {key}، لذا قد لا يفتح HyperTask",
++ "4d2d5d68": "حفظ",
++ "21a5901d": "إزالة",
++ "c9fe177f": "تعذّر تغيير مفتاح الاختصار بسبب {why}",
++ "7ef48230": "من يستخدم هذا الملف؟",
++ "7794ca10": "لا تستخدمه أي عملية ضمن العمليات المتاحة لهذا المستخدم",
++ "904e0a9d": "فُحصت أول {n} من الملفات فقط، ولم تُفحص الملفات المتبقية وعددها {m}",
++ "7275fabd": "أعد تشغيل HyperTask كمسؤول لعرض العمليات ذات الصلاحيات المرتفعة وعمليات المستخدمين الآخرين أيضًا",
++ "86d75f27": "(لم تنتهِ)",
++ "d9e3d1e5": "تعذّر تحديد من يستخدم الملف بسبب {error}",
++ "5f3c9d2a": "قبل {m} د",
++ "986145af": "سلامة القرص",
++ "b720efe2": "سليم",
++ "6cb4bdd3": "يوشك على التعطل",
++ "efd604d5": "درجة الحرارة",
++ "4b6a8fe6": "نسبة الاستخدام",
++ "3d1fe9fb": "الاحتياطي المتاح",
++ "218cad42": "القطاعات المعاد تخصيصها",
++ "fd4974f7": "استبدال مدير المهام",
++ "bef6d6c5": "استعادة مدير المهام",
++ "ac8cd654": "هل تريد استبدال مدير مهام ويندوز بـ HyperTask؟ سيفتح الاختصار Ctrl+Shift+Esc وجميع طرق تشغيل مدير المهام تطبيق HyperTask. سيطلب ويندوز إذن المسؤول. يمكنك استعادة الإعداد الافتراضي في أي وقت من HyperTask.",
++ "801fa5eb": "هل تريد استعادة مدير مهام ويندوز؟ سيعود الاختصار Ctrl+Shift+Esc لفتح مدير مهام ويندوز. سيطلب ويندوز إذن المسؤول.",
++ "1cc12870": "يفتح HyperTask الآن بدلًا من مدير مهام ويندوز",
++ "138872e5": "تمت استعادة مدير مهام ويندوز",
++ "7843e6bd": "أُلغي التغيير وبقي مدير مهام ويندوز كما هو",
++ "dfc76141": "حلّ برنامج آخر محل مدير المهام ({value})، ولن يستبدله HyperTask",
++ "1c4617e7": "تعذّر تغيير بديل مدير المهام",
++ "235542e6": "فتح مدير مهام ويندوز",
++ "677644e6": "تعذّر فتح مدير مهام ويندوز بسبب {why}.",
++ "4a736240": "تعذّر تشغيل مدير مهام ويندوز",
++ "58b1a409": "لم يُفتح مدير مهام ويندوز",
++ "0bc8ed1f": "الناشر",
++ "c67c8f52": "الأمر",
++ "75afe364": "الكل",
++ "d27384c1": "المستخدم الحالي",
++ "751f8114": "جميع المستخدمين",
++ "610a5347": "مجلدات بدء التشغيل",
++ "cc200e59": "غير معروف",
++ "8614a9ee": "تمكين",
++ "fe508d03": "تعطيل",
++ "63890d31": "عرض في المجلد",
++ "15a50b60": "مجلد بدء التشغيل (حسابك)",
++ "e64e168c": "مجلد بدء التشغيل (جميع المستخدمين)",
++ "128d4d49": "مرة واحدة عند تسجيل الدخول التالي",
++ "95762a2c": "السجل (جميع المستخدمين)",
++ "1f6a9200": "السجل (حسابك)",
++ "8cd67ba6": "الملف غير موجود",
++ "b27f2dcc": "بحث في تطبيقات بدء التشغيل",
++ "2edd930f": "قائمة بدء التشغيل بطيئة الاستجابة",
++ "63c81c00": "لا توجد تطبيقات تبدأ مع ويندوز",
++ "78a6df3d": "تعذّرت قراءة تطبيقات بدء التشغيل بسبب {why}",
++ "66425e1d": "لا توجد تطبيقات بدء تشغيل تطابق «{query}»",
++ "eacd8b07": "صفحة «{page}» قيد التطوير",
++ "90817d38": "المستشعرات",
++ "b62b9fa8": "الرسومات",
++ "d42b516c": "محركات الأقراص",
++ "840ae12e": "البطارية",
++ "e045ef67": "المعالج",
++ "0b842512": "المروحة",
++ "ed90e891": "الشحن",
++ "a93a610f": "مصدر الطاقة",
++ "c749a5e6": "الطاقة",
++ "123c3b05": "الجهد",
++ "64e86cbe": "التآكل",
++ "08996688": "دورات الشحن",
++ "02c08ad2": "تردد الساعة",
++ "8e02055d": "لا تتوفر قراءة",
++ "c94d39a4": "لا توجد بطارية في هذا الكمبيوتر",
++ "d2f896e2": "تتطلب القراءة برنامج تشغيل",
++ "2bc4ae35": "حرارة المعالج",
++ "866c778e": "سرعات المراوح",
++ "2ad19ac2": "الجهود الكهربائية",
++ "28e5de0b": "لا يثبّت HyperTask برامج تشغيل، لذلك يترك هذه القيم فارغة لتجنب عرض تقديرات غير دقيقة.",
++ "c1764459": "متصل بالكهرباء",
++ "2838047d": "يعمل على البطارية",
++ "612cdfc5": "شحن بقدرة {w} واط",
++ "f22edfda": "تفريغ بقدرة {w} واط",
++ "de9cb643": "{full} من {design} مللي واط ساعة",
++ "599df71e": "نوع بدء التشغيل",
++ "616a6784": "تلقائي",
++ "f819f303": "يدوي",
++ "7119622b": "الإقلاع أو النظام",
++ "a13df853": "نوع بدء التشغيل: تلقائي",
++ "9a051062": "نوع بدء التشغيل: يدوي",
++ "22c3912c": "نوع بدء التشغيل: معطّل",
++ "25db363e": "الاتصالات",
++ "4a57ebd5": "البروتوكول",
++ "eef3b348": "العنوان المحلي",
++ "5e23cdf7": "العنوان البعيد",
++ "400420d8": "بحث في الاتصالات",
++ "1dd4ab8a": "استماع",
++ "bd796d2d": "متصل",
++ "97a6f30d": "انتظار زمني",
++ "7054e2d4": "انتظار الإغلاق",
++ "411fce01": "أُرسلت SYN",
++ "a4c19c28": "استُلمت SYN",
++ "07bd21b8": "انتظار FIN ‏1",
++ "0abd2671": "انتظار FIN ‏2",
++ "663bdde4": "جارٍ الإغلاق",
++ "870f7df4": "انتظار الإقرار الأخير",
++ "3201cae5": "مغلق",
++ "0d5fa83f": "حذف كتلة التحكم بالاتصال",
++ "bfcad864": "قائمة الاتصالات بطيئة الاستجابة",
++ "0e1a524b": "لم يُعثر على اتصالات",
++ "b293e14f": "تعذّرت قراءة الاتصالات بسبب {why}",
++ "4bcf1e83": "لا توجد اتصالات تطابق «{query}»",
++ "168b04be": "تثبيت الترتيب",
++ "0c7694a2": "تبقى الصفوف في مكانها وتستمر القيم بالتحديث",
++ "d0819545": "تجميد الكل",
++ "eafbd08c": "تتوقف القيم والصفوف عن التغيّر حتى تضغط مجددًا",
++ "1e60864b": "أُعيد تشغيل مستكشف ويندوز",
++ "1483cf56": "عدم طلب التأكيد قبل إنهاء مهمة",
++ "74e4f2d0": "استخدام ذاكرة الرسومات المخصّصة",
++ "691a0372": "استخدام ذاكرة الرسومات المشتركة",
++ "6cb74188": "ذاكرة الرسومات",
++ "e6ad9453": "امتلأت الذاكرة المخصّصة، ويستخدم معالج الرسومات ذاكرة النظام المشتركة الأبطأ بكثير",
++ "a4347587": "{used} + {shared} مشتركة",
++ "16738a7a": "مخطط ذاكرة الرسومات",
++ "d6a1fb67": "مخطط حمل معالج الرسومات",
++ "3e142d5e": "نص",
++ "3024c087": "انقر لتبديل العرض أو انقر بالزر الأيمن لعرض الخيارات",
++ "6e8dbe87": "الرسومات {load}",
++ "2d8686b2": "{shared} مشتركة · {load}",
++ "ae578b20": "حجم المخطط",
++ "4880662c": "صغير",
++ "09be5f96": "متوسط",
++ "f18b9f54": "كبير",
++ "c633e015": "الأقراص",
++ "277c9841": "اللوحة وبقية المكوّنات",
++ "d20c0cd6": "واط",
++ "66f80f1a": "واط ساعة",
++ "5d87fb3d": "كيلوواط ساعة",
++ "8b3dc597": "الآن",
++ "343805b5": "آخر ساعة",
++ "4103c5d6": "آخر 24 ساعة",
++ "17278db5": "الطاقة",
++ "209e8105": "المتوسط ± σ",
++ "e272b93e": "الأدنى {min} · الأعلى {max}",
++ "9a702637": "تقديري",
++ "bedb12b9": "محسوب ضمن المجموع",
++ "73de19bc": "{measured} مقاس + {estimated} تقديري",
++ "5c6c0389": "المكوّنات",
++ "0f7111e3": "من مأخذ الكهرباء (تقديري)",
++ "b391b588": "سُجّل {recorded} من {span}",
++ "3b5ad2fc": "لم تُسجّل بيانات بعد",
++ "7a014ea6": "{h} س و{m} د",
++ "7eebb6a4": "{m} د",
++ "4f856dd8": "الحصة",
++ "1188f3b4": "الذاكرة عبر {n} × {kind}",
++ "cf0b51c5": "اللوحة الأم ومجموعة الشرائح",
++ "f2c38c97": "اللوحة والمروحة والاتصال اللاسلكي",
++ "98a6ba58": "المراوح والمضخة",
++ "5e5888ef": "محولات الشبكة",
++ "325844fb": "فاقد منظمات جهد المعالج",
++ "6e7677a1": "أجهزة USB ‏({n})",
++ "14d7d8cb": "قياس من عدّاد الطاقة الداخلي للمعالج (حزمة RAPL وعدّادات الطاقة في ويندوز)",
++ "08e1059e": "قياس البطاقة بأكملها باستخدام برنامج تشغيل NVIDIA ‏(NVML)",
++ "dfb756a4": "قياس من عدّاد طاقة الذاكرة في المعالج (RAPL DRAM)",
++ "eae63556": "لا يتوفر عدّاد للطاقة. يعتمد التقدير على فئة المعالج ({tdp} واط) وحمله وسرعته، بهامش يقارب ±30٪ ويزداد عند أقصى تسريع",
++ "ef47bce3": "لا يتوفر عدّاد للبطاقة. يعتمد التقدير على سعة ذاكرتها وحملها، بهامش يقارب ±50٪",
++ "f5609ee5": "طاقة الرسومات المدمجة محسوبة ضمن استهلاك المعالج، فلا تُضاف مجدداً",
++ "17af3c0a": "تقدير لكل وحدة من هذا النوع بين {idle} و{busy} واط حسب حمل المعالج لغياب عدّاد نشاط الذاكرة. الهامش نحو ±50٪",
++ "bce4afcf": "تقدير حسب وقت نشاط القرص من {idle} واط عند الخمول إلى {busy} واط عند الانشغال، بهامش يقارب ±50٪",
++ "8ec2d528": "قرص افتراضي مخزّن كملف على قرص آخر، ولا يستهلك طاقة مستقلة",
++ "b2816a26": "تقدير ثابت قدره {w} واط لتعذّر القياس في HyperTask",
++ "b426b354": "تقدير فاقد منظمات الجهد بنحو 10٪ من قدرة المعالج قبل وصول الطاقة إلى عدّاده",
++ "01c3fdcb": "التقدير ربع الحد الأقصى المعلن للأجهزة النشطة والبالغ {declared} واط. لم تُستعلم الأجهزة النائمة وعددها {asleep}",
++ "f7b16d8b": "أجهزة USB حتى {w}",
++ "b210f00e": "مجموع استهلاك المكوّنات بعد احتساب كفاءة مفترضة لمزوّد الطاقة وفق منحنى شبيه بمعيار 80 PLUS Gold، بكفاءة {eff} عند هذا الحمل. لا يشمل الشاشات أو الأجهزة ذات القابس المستقل. لم يُقارن بمقياس قدرة خارجي.",
++ "e5483442": "يرمز σ إلى الانحراف المعياري لعيّنات كل ثانية مرجّحة بالزمن خلال مدة التسجيل. تُحسب الطاقة للمدة المسجّلة فقط، ويسجّل HyperTask أثناء فتح نافذته.",
++ "4dd13907": "لا يوجد مستشعر واحد يقيس استهلاك الجهاز بالكامل. يجمع الإجمالي القيم المقاسة والتقديرية ويبيّن نوع كل قيمة.",
++ "d09559d1": "{h} س"
++}
+diff --git a/src/app.rs b/src/app.rs
+index b4270ec..3fb69f1 100644
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -1355,7 +1355,7 @@ impl TaskManager {
+                 .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                 .on_click(cx.listener(|this, _, _, cx| this.toggle_rail(cx)))
+         });
+-        let left = h_flex()
++        let left = h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+             .gap_2()
+             .children(rail_button)
+             // the program's icon, the one the taskbar shows
+@@ -1441,8 +1441,8 @@ impl TaskManager {
+                 .tooltip(text::run_as_admin())
+                 .on_click(cx.listener(|this, _, window, cx| this.relaunch_elevated(window, cx)))
+         });
+-        let right = h_flex().gap_1().mr_2().child(task_manager).child(shortcut_button).children(elevate);
+-        h_flex().w_full().pr_1().justify_between().child(left).child(right).into_any_element()
++        let right = h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).gap_1().mr_2().child(task_manager).child(shortcut_button).children(elevate);
++        h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).w_full().pr_1().justify_between().child(left).child(right).into_any_element()
+     }
+ }
+ 
+@@ -1633,7 +1633,7 @@ impl Render for TaskManager {
+                     .child(self.title_bar(toggle, self.rail_turn.value(t), shortcut_label, &look, cx)),
+             )
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .flex_1()
+                     .min_h_0()
+                     .children(side)
+@@ -1713,3 +1713,5 @@ mod tests {
+         }
+     }
+ }
++
++use gpui_kit::prelude::FluentBuilder as _;
+diff --git a/src/connections.rs b/src/connections.rs
+index 4b6865b..8b6958a 100644
+--- a/src/connections.rs
++++ b/src/connections.rs
+@@ -205,8 +205,13 @@ impl TableDelegate for ConnTable {
+     }
+ 
+     fn column(&self, col_ix: usize, _: &App) -> Column {
+-        let (key, title, width, k) = COLUMNS[col_ix];
++        let (key, title, width, k) = COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())];
++        let width = if crate::i18n::rtl() {
++            let widths: [f32; COLUMNS.len()] = [180.0, 80.0, 105.0, 178.0, 178.0, 145.0];
++            widths[crate::i18n::column(col_ix, COLUMNS.len())]
++        } else { width };
+         let mut col = Column::new(key, title()).width(px(width)).sortable();
++        if crate::i18n::rtl() { col = col.text_right(); }
+         if k == Key::Pid {
+             col = col.text_right();
+         }
+@@ -217,7 +222,7 @@ impl TableDelegate for ConnTable {
+     }
+ 
+     fn perform_sort(&mut self, col_ix: usize, sort: ColumnSort, _: &mut Window, cx: &mut Context<TableState<Self>>) {
+-        let key = COLUMNS[col_ix].3;
++        let key = COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())].3;
+         self.sort = match sort {
+             ColumnSort::Descending => (key, true),
+             ColumnSort::Ascending => (key, false),
+@@ -233,7 +238,7 @@ impl TableDelegate for ConnTable {
+             return div();
+         };
+         let p = &self.palette;
+-        let (value, color) = match COLUMNS[col_ix].3 {
++        let (value, color) = match COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())].3 {
+             Key::Process => (if c.process.is_empty() { "—".to_string() } else { c.process.clone() }, p.text),
+             Key::Pid => (c.pid.to_string(), p.text_secondary),
+             Key::Proto => ((if c.proto == Proto::Tcp { "TCP" } else { "UDP" }).to_string(), p.text_secondary),
+@@ -512,7 +517,7 @@ impl Render for ConnectionsView {
+             .track_focus(&self.focus)
+             .on_action(cx.listener(Self::back))
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .gap_2()
+                     .px_3()
+                     .py_2()
+@@ -604,3 +609,5 @@ mod tests {
+         assert_eq!(t.rows.len(), 1);
+     }
+ }
++
++use gpui_kit::prelude::FluentBuilder as _;
+diff --git a/src/empty.rs b/src/empty.rs
+index 25d0dd8..880a170 100644
+--- a/src/empty.rs
++++ b/src/empty.rs
+@@ -114,7 +114,7 @@ pub fn empty_state(p: &Palette, icon: &'static str, line: String, action: Option
+ 
+ /// One line along the top of a list that is still shown: what failed and why, with a retry.
+ pub fn error_strip(p: &Palette, message: String, retry: Option<(String, Handler)>) -> AnyElement {
+-    h_flex()
++    h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+         .mx_3()
+         .mb_1()
+         .px_3()
+diff --git a/src/format.rs b/src/format.rs
+index 4aa1351..4da4bb7 100644
+--- a/src/format.rs
++++ b/src/format.rs
+@@ -52,6 +52,12 @@ pub fn rate(bps: u64) -> String {
+ 
+ /// Memory as the Performance page heads it: "9,2 / 13,9 ГБ".
+ pub fn used_of_total(used: u64, total: u64) -> String {
++    if crate::i18n::rtl() {
++        let used = format!("{:.1}", used as f64 / GB);
++        let total = format!("{:.1}", total as f64 / GB);
++        let ratio = crate::i18n::fill(crate::i18n::tr("{used} of {total}"), &[("used", &used), ("total", &total)]);
++        return format!("{} {}", ratio, text::unit_gb());
++    }
+     comma(format!(
+         "{:.1} / {:.1} {}",
+         used as f64 / GB,
+diff --git a/src/i18n.rs b/src/i18n.rs
+index 5ba25fd..9420f32 100644
+--- a/src/i18n.rs
++++ b/src/i18n.rs
+@@ -20,12 +20,22 @@ struct Active {
+     decimal_comma: bool,
+ }
+ 
++pub fn rtl() -> bool {
++    ACTIVE_TAG.get().is_some_and(|tag| tag.split(['-', '_']).next().is_some_and(|lang| lang.eq_ignore_ascii_case("ar")))
++}
++
++// Sorting and drag operations use the same logical indices as the persisted column order.
++pub fn column(i: usize, len: usize) -> usize {
++    if rtl() && i < len { len - 1 - i } else { i }
++}
++
+ static ACTIVE: OnceLock<Active> = OnceLock::new();
+ 
+-/// Sets the language for the rest of the run. `arg` is `--lang`'s value; `None` or "system" follows Windows.
++/// Sets the language for the rest of the run. `arg` is `--lang`'s value; `None` selects Arabic in this build; "system" follows Windows.
+ pub fn init(arg: Option<&str>) {
+     let tag = match arg.map(str::trim) {
+         Some(a) if !a.is_empty() && !a.eq_ignore_ascii_case("system") => a.to_string(),
++        None => "ar".into(),
+         _ => system_tag().unwrap_or_else(|| "en".into()),
+     };
+     let code = match_tag(&tag);
+@@ -99,7 +109,7 @@ pub fn active_tag() -> String {
+ 
+ /// Languages that write a decimal point; the rest of those HyperTask can be shown in use a comma.
+ fn uses_decimal_comma(tag: &str) -> bool {
+-    const POINT: &[&str] = &["en", "ja", "ko", "zh", "he", "hi", "th", "ms", "fil", "km", "ga"];
++    const POINT: &[&str] = &["ar", "en", "ja", "ko", "zh", "he", "hi", "th", "ms", "fil", "km", "ga"];
+     let lang = tag.split(['-', '_']).next().unwrap_or("").to_ascii_lowercase();
+     !POINT.contains(&lang.as_str())
+ }
+@@ -207,8 +217,17 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn arabic_covers_the_complete_source() {
++        let table = parse(include_str!("../locales/ar.json")).unwrap();
++        for &(key, _) in EN {
++            assert!(table.get(&key_id(key)).is_some_and(|v| !v.trim().is_empty()), "{key}");
++        }
++    }
++
+     #[test]
+     fn tags_pick_the_locale_file() {
++        assert_eq!(match_tag("ar-SA"), Some("ar"));
+         assert_eq!(match_tag("ru-RU"), Some("ru-RU"));
+         assert_eq!(match_tag("ru"), Some("ru-RU"));
+         assert_eq!(match_tag("vi-VN"), Some("vi-VN"));
+diff --git a/src/inspector/view.rs b/src/inspector/view.rs
+index b7953a5..8cbeec4 100644
+--- a/src/inspector/view.rs
++++ b/src/inspector/view.rs
+@@ -35,7 +35,7 @@ pub struct Panel<'a> {
+ }
+ 
+ fn kv(label: &str, value: impl IntoElement, look: &Look) -> Div {
+-    h_flex()
++    h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+         .gap_2()
+         .items_start()
+         .child(div().w(px(96.)).flex_none().text_color(look.palette.text_secondary).child(label.to_string()))
+@@ -96,7 +96,7 @@ fn header(p: &Panel, cx: &mut Context<ProcessesView>) -> Div {
+         (None, Content::Pc(_)) => Icon::new(IconName::Info).path("icons/gauge.svg").size_6().text_color(pal.text_secondary).flex_none().into_any_element(),
+         (None, _) => div().size(px(28.)).flex_none().rounded_md().bg(pal.tile_bg).into_any_element(),
+     };
+-    h_flex()
++    h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+         .px_3()
+         .py_3()
+         .gap_2p5()
+@@ -132,7 +132,7 @@ fn curves(p: &Panel) -> Div {
+         v_flex()
+             .gap_1()
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .justify_between()
+                     .child(div().text_color(look.palette.text_secondary).child(label.to_string()))
+                     .child(div().font_features(tabular()).child(value)),
+@@ -213,7 +213,7 @@ fn members(g: &model::GroupCard, look: &Look) -> Div {
+         .gap_0p5()
+         .child(heading(text::section_members(), look))
+         .children(g.members.iter().take(MEMBERS_SHOWN).map(|m| {
+-            h_flex()
++            h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                 .gap_2()
+                 .child(div().flex_1().min_w_0().truncate().child(format!("{}  ·  {}", m.name, text::pid_label(m.key.pid))))
+                 .child(
+@@ -244,7 +244,7 @@ fn devices(items: &[model::PcItem], look: &Look, cx: &mut Context<ProcessesView>
+             .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+             .on_click(cx.listener(move |this, _, _, cx| this.open_device(device, cx)))
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .justify_between()
+                     .items_baseline()
+                     .child(div().font_weight(FontWeight::SEMIBOLD).child(item.title.clone()))
+@@ -273,7 +273,7 @@ fn actions(c: &Content, cx: &mut Context<ProcessesView>) -> Div {
+         Content::Group(g) => g.efficiency,
+         _ => false,
+     };
+-    let row = h_flex().flex_wrap().gap_1().px_3().pb_2();
++    let row = h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).flex_wrap().gap_1().px_3().pb_2();
+     row.when(a.end, |el| {
+         el.child(
+             Button::new("insp-end")
+diff --git a/src/palette/mod.rs b/src/palette/mod.rs
+index e7a14a6..45aed8b 100644
+--- a/src/palette/mod.rs
++++ b/src/palette/mod.rs
+@@ -282,7 +282,7 @@ impl Render for Palette {
+                     // a click inside is not a click on the scrim
+                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                     .child(
+-                        h_flex()
++                        h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                             .h(px(48.))
+                             .px_3()
+                             .gap_2()
+diff --git a/src/perf.rs b/src/perf.rs
+index 749c4ed..e2cda21 100644
+--- a/src/perf.rs
++++ b/src/perf.rs
+@@ -619,7 +619,7 @@ fn panel(p: Panel, expanded: bool, size: ChartSize, s: &PerfState, look: &Look,
+         .cursor_pointer()
+         .hover(|s| s.bg(pal.tile_hover))
+         .child(
+-            h_flex()
++            h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                 .justify_between()
+                 .items_end()
+                 .child(
+@@ -643,7 +643,7 @@ fn panel(p: Panel, expanded: bool, size: ChartSize, s: &PerfState, look: &Look,
+         .when_some(memory, |el, section| el.child(section))
+         .when(expanded && !(p.details.is_empty() && memory_lines.is_empty()), |el| {
+             el.child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .flex_wrap()
+                     .gap_x_6()
+                     .gap_y_1()
+@@ -715,7 +715,7 @@ pub fn render(
+         .overflow_y_scroll()
+         .p_2()
+         // the cards of a row are as tall as its tallest, so a small card beside a medium one ends where it does
+-        .child(h_flex().flex_wrap().items_stretch().children(items))
++        .child(h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).flex_wrap().items_stretch().children(items))
+         .into_any_element()
+ }
+ 
+diff --git a/src/procs/columns.rs b/src/procs/columns.rs
+index 9e4bc22..4ba94a1 100644
+--- a/src/procs/columns.rs
++++ b/src/procs/columns.rs
+@@ -91,6 +91,14 @@ impl Col {
+     }
+ 
+     pub fn width(self) -> f32 {
++        if crate::i18n::rtl() {
++            match self {
++                Col::Gpu | Col::Threads | Col::PageFaults | Col::Io => return 144.,
++                Col::Commit | Col::PageFile => return 174.,
++                Col::Name => return 260.,
++                _ => {}
++            }
++        }
+         match self {
+             Col::Name => 300.0,
+             Col::Pid => 80.0,
+diff --git a/src/procs/strip.rs b/src/procs/strip.rs
+index eeb685a..7aa538d 100644
+--- a/src/procs/strip.rs
++++ b/src/procs/strip.rs
+@@ -352,7 +352,7 @@ pub fn render(s: StripState, look: &Look, cx: &mut Context<TaskManager>) -> AnyE
+         .h(px(s.height))
+         .flex_none()
+         .overflow_hidden()
+-        .child(h_flex().h(px(HEIGHT)).gap_2().px_3().pt_2().pb_1().children(tiles))
++        .child(h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).h(px(HEIGHT)).gap_2().px_3().pt_2().pb_1().children(tiles))
+         .into_any_element()
+ }
+ 
+@@ -425,7 +425,7 @@ fn one(s: &StripState, tile: Tile, look: &Look, cx: &mut Context<TaskManager>) -
+         // the thin rule along the top, with the scale's top written at its right end
+         .child(div().absolute().top_0().left(px(8.)).right(px(8.)).h(px(1.)).bg(p.divider))
+         .when_some(scale, |el, top| {
+-            el.child(div().absolute().top(px(4.)).right(px(8.)).text_size(px(10.)).text_color(p.text_tertiary).child(top))
++            el.child(div().absolute().top(px(4.)).when_else(crate::i18n::rtl(), |el| el.left(px(8.)), |el| el.right(px(8.))).text_size(px(10.)).text_color(p.text_tertiary).child(top))
+         })
+         .child(
+             v_flex()
+@@ -437,7 +437,7 @@ fn one(s: &StripState, tile: Tile, look: &Look, cx: &mut Context<TaskManager>) -
+                 .gap(px(0.))
+                 .child(div().text_xs().text_color(if sorted { p.accent } else { p.text_secondary }).child(name))
+                 .child(
+-                    h_flex()
++                    h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                         .gap_1p5()
+                         .items_center()
+                         // a dot besides the colour: amber is never the only sign of a heavy load
+diff --git a/src/procs/table.rs b/src/procs/table.rs
+index 8d8a595..897dd0b 100644
+--- a/src/procs/table.rs
++++ b/src/procs/table.rs
+@@ -367,7 +367,7 @@ impl ProcTable {
+ 
+     /// The column at a place in the table.
+     fn col(&self, col_ix: usize) -> Col {
+-        self.columns.cols().get(col_ix).copied().unwrap_or(Col::Name)
++        self.columns.cols().get(crate::i18n::column(col_ix, self.columns.cols().len())).copied().unwrap_or(Col::Name)
+     }
+ 
+     /// The columns the picker chose. A sort by a column that is no longer shown goes back to the name, so the order on
+@@ -530,7 +530,7 @@ impl TableDelegate for ProcTable {
+     fn column(&self, col_ix: usize, _: &App) -> Column {
+         let c = self.col(col_ix);
+         let mut col = Column::new(c.key(), c.title()).width(px(c.width()));
+-        if col_ix > 0 {
++        if crate::i18n::rtl() || col_ix > 0 {
+             col = col.text_right();
+         }
+         // a load cell is filled edge to edge, so it keeps its padding inside (see `render_td`)
+@@ -582,7 +582,7 @@ impl TableDelegate for ProcTable {
+                         .child(div().text_xs().text_color(muted).child(c.title())),
+                 ),
+                 // a one-line title sits in the middle of the header's height, as the two-line ones do
+-                None => el.flex().items_center().child(c.title()),
++                None => el.flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).items_center().child(c.title()),
+             })
+             .when(c.sort() == SortKey::Io, |el| {
+                 el.tooltip(|window, cx| Tooltip::new(text::col_io_tooltip()).build(window, cx))
+@@ -631,7 +631,8 @@ impl TableDelegate for ProcTable {
+     /// A header was dragged to another place: the column set follows, and keeps the name first. The table has moved its
+     /// own columns already when this returns, so a move the set refuses is put right by reading the columns again.
+     fn move_column(&mut self, col_ix: usize, to_ix: usize, _: &mut Window, cx: &mut Context<TableState<Self>>) {
+-        let next = self.columns.moved(col_ix, to_ix);
++        let len = self.columns.cols().len();
++        let next = self.columns.moved(crate::i18n::column(col_ix, len), crate::i18n::column(to_ix, len));
+         let kept = next != self.columns;
+         self.columns = next;
+         if !kept {
+@@ -666,7 +667,7 @@ impl TableDelegate for ProcTable {
+         _: &mut Window,
+         cx: &mut Context<TableState<Self>>,
+     ) -> impl IntoElement {
+-        if col_ix != 0 {
++        if self.col(col_ix) != Col::Name {
+             let c = self.col(col_ix);
+             let t = self.rows.get(row_ix).map_or(0.0, |r| self.heat(r, c));
+             let cell = div()
+@@ -707,7 +708,7 @@ impl TableDelegate for ProcTable {
+                 .text_sm()
+                 .font_weight(FontWeight::SEMIBOLD)
+                 .text_color(self.palette.text_secondary)
+-                .child(self.cell_text(row_ix, 0))
++                .child(self.cell_text(row_ix, col_ix))
+                 .into_any_element();
+         }
+         let icon = self
+@@ -729,7 +730,7 @@ impl TableDelegate for ProcTable {
+                     Icon::new(if row.expanded {
+                         IconName::ChevronDown
+                     } else {
+-                        IconName::ChevronRight
++                        if crate::i18n::rtl() { IconName::ChevronLeft } else { IconName::ChevronRight }
+                     })
+                     .xsmall(),
+                 )
+@@ -758,11 +759,11 @@ impl TableDelegate for ProcTable {
+ 
+         let selected = self.selection.contains(&row.key);
+         let accent = self.palette.accent;
+-        let content = h_flex()
++        let content = h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+             .size_full()
+             .ml(px(6.))
+             .gap_1p5()
+-            .pl(px(row.depth as f32 * 16.0))
++            .when_else(crate::i18n::rtl(), |el| el.pr(px(row.depth as f32 * 16.0)), |el| el.pl(px(row.depth as f32 * 16.0)))
+             .overflow_hidden()
+             .child(toggle)
+             .child(picture)
+diff --git a/src/procs/view.rs b/src/procs/view.rs
+index b45ae2a..62ea5f1 100644
+--- a/src/procs/view.rs
++++ b/src/procs/view.rs
+@@ -137,6 +137,7 @@ pub struct ProcessesView {
+     /// The view switch's capsule, sliding to the chosen view and taking its width (inalterm's selection pill). The
+     /// buttons' places are measured as they are drawn and read on the next frame.
+     seg: Segment,
++    rtl_extent: Rc<std::cell::Cell<Option<Pixels>>>,
+     /// "Freeze all" is on, as the window last said (the window owns the pause; this only draws the button).
+     frozen_all: bool,
+     /// The mode, sort and columns last announced with `ViewChanged`.
+@@ -269,6 +270,7 @@ impl ProcessesView {
+             look: None,
+             seg: Segment::default(),
+             skip_end_confirm: false,
++            rtl_extent: Rc::default(),
+             frozen_all: false,
+             announced,
+             frame_armed: false,
+@@ -1197,6 +1199,8 @@ impl Render for ProcessesView {
+                 .id(id)
+                 .relative()
+                 .h(px(24.))
++                .flex_none()
++                .whitespace_nowrap()
+                 .px_2p5()
+                 .flex()
+                 .items_center()
+@@ -1251,7 +1255,7 @@ impl Render for ProcessesView {
+                 }
+             }))
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .gap_2()
+                     .px_3()
+                     .py_2()
+@@ -1268,7 +1272,7 @@ impl Render for ProcessesView {
+                     .when(!multi, |bar| {
+                         bar.child(
+                             // one segmented control: the three views are one choice, not three actions
+-                            h_flex()
++                            h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                                 .relative()
+                                 .gap_0p5()
+                                 .p_0p5()
+@@ -1294,7 +1298,7 @@ impl Render for ProcessesView {
+                     })
+                     // Two ways to make the list hold still (the user, 2026-12-18): the order only, or everything.
+                     .child(
+-                        h_flex()
++                        h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                             .gap_0p5()
+                             .child(
+                                 Button::new("freeze-order")
+@@ -1453,6 +1457,7 @@ impl Render for ProcessesView {
+                     .on_drag_move(cx.listener(|this, e: &DragMoveEvent<EdgeDrag>, _, cx| {
+                         let (right, x, whole) =
+                             (f32::from(e.bounds.right()), f32::from(e.event.position.x), f32::from(e.bounds.size.width));
++                        let x = if crate::i18n::rtl() { right - (x - (right - whole)) } else { x };
+                         this.set_inspector_width(inspector::dragged_width(right, x, whole), cx);
+                     }))
+                     // a refresh does not reorder the rows under a pointer that is busy on them (`anim`)
+@@ -1464,6 +1469,23 @@ impl Render for ProcessesView {
+                         this.table.update(cx, |t, _| t.delegate_mut().pointer_stirred());
+                     }))
+                     .child(list)
++                    // Name is the last physical column in Arabic. Anchor after layout,
++                    // only when the scroll range changes, so manual scrolling still works.
++                    .when(crate::i18n::rtl(), |el| {
++                        let scroll = self.table.read(cx).horizontal_scroll_handle.clone();
++                        let extent = self.rtl_extent.clone();
++                        el.child(canvas(move |_, window, _| {
++                            let max = scroll.max_offset().x;
++                            if extent.replace(Some(max)) != Some(max) {
++                                let mut offset = scroll.offset();
++                                if offset.x != -max {
++                                    offset.x = -max;
++                                    scroll.set_offset(offset);
++                                    window.request_animation_frame();
++                                }
++                            }
++                        }, |_, _, _, _| {}).absolute().size_full())
++                    })
+                     .when_some(drawn.flatten(), |el, (look, panel)| {
+                         el.child(
+                             div()
+@@ -1472,11 +1494,11 @@ impl Render for ProcessesView {
+                                 .top_0()
+                                 .bottom_0()
+                                 // it slides in from the right as it fades in
+-                                .right(px(-(1.0 - progress) * inspector::SLIDE))
++                                .when_else(crate::i18n::rtl(), |el| el.left(px(-(1.0 - progress) * inspector::SLIDE)), |el| el.right(px(-(1.0 - progress) * inspector::SLIDE)))
+                                 .w(px(width))
+                                 .opacity(progress)
+                                 .bg(look.palette.card_bg)
+-                                .border_l_1()
++                                .when_else(crate::i18n::rtl(), |el| el.border_r_1(), |el| el.border_l_1())
+                                 .border_color(look.palette.border)
+                                 .shadow_md()
+                                 // a click on the drawer is not a click on the table behind it
+@@ -1486,7 +1508,7 @@ impl Render for ProcessesView {
+                                     div()
+                                         .id("inspector-edge")
+                                         .absolute()
+-                                        .left(px(-3.))
++                                        .when_else(crate::i18n::rtl(), |el| el.right(px(-3.)), |el| el.left(px(-3.)))
+                                         .top_0()
+                                         .bottom_0()
+                                         .w(px(7.))
+@@ -1528,13 +1550,32 @@ impl Slots {
+         self.buttons.set(all);
+     }
+ 
+-    /// The chosen button's left edge inside the switch and its width, counted from the first button: the
+-    /// switch's own measured box did not line up with its buttons.
++    /// The capsule uses physical left coordinates. In Arabic the first logical button is on the right.
+     fn place(&self, mode: ViewMode) -> Option<(f32, f32)> {
+         let all = self.buttons.get();
+-        let first = all[0]?;
++        let left = all[0]?.origin.x.min(all[1]?.origin.x).min(all[2]?.origin.x);
+         let b = all[seg_index(mode)]?;
+-        Some((SEG_INSET + f32::from(b.origin.x - first.origin.x), f32::from(b.size.width)))
++        Some((SEG_INSET + f32::from(b.origin.x - left), f32::from(b.size.width)))
++    }
++}
++
++#[cfg(test)]
++#[core::prelude::v1::test]
++fn view_switch_tracks_each_button_in_both_directions() {
++    use ViewMode::{List, Tree, Types};
++    for order in [[Types, List, Tree], [Tree, List, Types]] {
++        let slots = Slots::default();
++        let mut x = 100.;
++        let mut expected = Vec::new();
++        for mode in order {
++            let width = [108., 64., 72.][seg_index(mode)];
++            slots.set(mode, Bounds::new(point(px(x), px(12.)), size(px(width), px(24.))));
++            expected.push((mode, x - 100. + SEG_INSET, width));
++            x += width + 2.;
++        }
++        for (mode, offset, width) in expected {
++            assert_eq!(slots.place(mode), Some((offset, width)));
++        }
+     }
+ }
+ 
+diff --git a/src/rail.rs b/src/rail.rs
+index 1bb7d91..fc08a1a 100644
+--- a/src/rail.rs
++++ b/src/rail.rs
+@@ -76,7 +76,7 @@ fn pill(look: &Look, bottom: bool) -> Div {
+     if bottom {
+         d.bottom(px(0.)).left(px(10.)).right(px(10.)).h(px(3.))
+     } else {
+-        d.left(px(0.)).top(px(9.)).bottom(px(9.)).w(px(3.))
++        d.when_else(crate::i18n::rtl(), |el| el.right(px(0.)), |el| el.left(px(0.))).top(px(9.)).bottom(px(9.)).w(px(3.))
+     }
+ }
+ 
+@@ -101,7 +101,7 @@ fn nav_item(page: Page, number: usize, state: &RailState, look: &Look, cx: &mut
+         .h(px(ITEM_H))
+         .flex_none()
+         .px(px(8.))
+-        .flex()
++        .flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+         .items_center()
+         .gap_3()
+         .overflow_hidden()
+@@ -122,7 +122,7 @@ fn nav_item(page: Page, number: usize, state: &RailState, look: &Look, cx: &mut
+                 .text_color(if active { p.text } else { p.text_secondary }),
+         )
+         .when(labels > 0.01, |el| {
+-            el.child(div().flex_1().min_w_0().whitespace_nowrap().opacity(labels).child(page.label()))
++            el.child(div().flex_1().min_w_0().whitespace_nowrap().opacity(labels).when(crate::i18n::rtl(), |el| el.text_right()).child(page.label()))
+         })
+         // the name and the shortcut, always: an icon alone doesn't say which page it opens
+         .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
+@@ -139,7 +139,7 @@ pub fn render(state: RailState, look: &Look, cx: &mut Context<TaskManager>) -> A
+         .map(|(i, page)| nav_item(page, i + 1, &state, look, cx))
+         .collect::<Vec<_>>();
+     match state.mode {
+-        Mode::Bottom => h_flex()
++        Mode::Bottom => h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+             .w_full()
+             .h(px(BOTTOM_HEIGHT))
+             .flex_none()
+diff --git a/src/sensors.rs b/src/sensors.rs
+index d733730..1d421df 100644
+--- a/src/sensors.rs
++++ b/src/sensors.rs
+@@ -103,7 +103,7 @@ fn line(p: &Palette, label: impl Into<SharedString>, value: Option<String>) -> D
+         Some(v) => (v, p.text),
+         None => (text::sensor_not_reported().to_string(), p.text_tertiary),
+     };
+-    h_flex()
++    h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+         .justify_between()
+         .gap_4()
+         .py_1()
+@@ -114,7 +114,7 @@ fn line(p: &Palette, label: impl Into<SharedString>, value: Option<String>) -> D
+ fn section(p: &Palette, title: &'static str, rows: Vec<Div>) -> Div {
+     v_flex()
+         .w_full()
+-        .max_w(px(640.))
++        .when(!crate::i18n::rtl(), |el| el.max_w(px(640.)))
+         .gap_1()
+         .p_3()
+         .rounded_lg()
+@@ -176,7 +176,7 @@ impl Render for SensorsView {
+ 
+         let needs = [text::sensor_cpu_temp(), text::sensor_fans(), text::sensor_voltages()]
+             .into_iter()
+-            .map(|n| h_flex().justify_between().gap_4().py_1().child(div().text_color(p.text_secondary).child(n)).child(div().text_color(p.text_tertiary).child(text::sensor_needs_driver())))
++            .map(|n| h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).justify_between().gap_4().py_1().child(div().text_color(p.text_secondary).child(n)).child(div().text_color(p.text_tertiary).child(text::sensor_needs_driver())))
+             .collect();
+         sections.push(section(&p, text::sensor_unread(), needs).child(div().pt_1().text_xs().text_color(p.text_tertiary).child(text::sensor_no_drivers())));
+ 
+@@ -188,3 +188,5 @@ impl Render for SensorsView {
+             .child(v_flex().gap_3().children(sections))
+     }
+ }
++
++use gpui_kit::prelude::FluentBuilder as _;
+diff --git a/src/services.rs b/src/services.rs
+index 137f5d4..e531521 100644
+--- a/src/services.rs
++++ b/src/services.rs
+@@ -153,8 +153,13 @@ impl TableDelegate for ServiceTable {
+     }
+ 
+     fn column(&self, col_ix: usize, _: &App) -> Column {
+-        let (key, title, width, k) = COLUMNS[col_ix];
++        let (key, title, width, k) = COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())];
++        let width = if crate::i18n::rtl() {
++            let widths: [f32; COLUMNS.len()] = [196.0, 80.0, 203.0, 110.0, 142.0, 140.0];
++            widths[crate::i18n::column(col_ix, COLUMNS.len())]
++        } else { width };
+         let mut col = Column::new(key, title()).width(px(width)).sortable();
++        if crate::i18n::rtl() { col = col.text_right(); }
+         if k == Key::Pid {
+             col = col.text_right();
+         }
+@@ -165,7 +170,7 @@ impl TableDelegate for ServiceTable {
+     }
+ 
+     fn perform_sort(&mut self, col_ix: usize, sort: ColumnSort, _: &mut Window, cx: &mut Context<TableState<Self>>) {
+-        let key = COLUMNS[col_ix].3;
++        let key = COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())].3;
+         self.sort = match sort {
+             ColumnSort::Descending => (key, true),
+             ColumnSort::Ascending => (key, false),
+@@ -181,7 +186,7 @@ impl TableDelegate for ServiceTable {
+             return div();
+         };
+         let p = &self.palette;
+-        let (value, color) = match COLUMNS[col_ix].3 {
++        let (value, color) = match COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())].3 {
+             Key::Name => (s.name.clone(), p.text),
+             Key::Pid => (s.pid.map(|p| p.to_string()).unwrap_or_default(), p.text),
+             Key::Display => (s.display.clone(), p.text),
+@@ -688,7 +693,7 @@ impl Render for ServicesView {
+             .on_action(cx.listener(Self::search_online))
+             .on_action(cx.listener(Self::back))
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .gap_2()
+                     .px_3()
+                     .py_2()
+@@ -779,3 +784,5 @@ mod tests {
+         assert_eq!(t.rows.last().map(|s| s.name.as_str()), Some("wuauserv"));
+     }
+ }
++
++use gpui_kit::prelude::FluentBuilder as _;
+diff --git a/src/shortcut.rs b/src/shortcut.rs
+index b82e923..b35b2c4 100644
+--- a/src/shortcut.rs
++++ b/src/shortcut.rs
+@@ -134,7 +134,7 @@ impl Render for ShortcutDialog {
+                 el.child(div().text_xs().text_color(theme.warning).child(note))
+             })
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .gap_2()
+                     .justify_end()
+                     .when(self.saved.is_some(), |el| {
+diff --git a/src/startup.rs b/src/startup.rs
+index f9d79a1..b81a8fe 100644
+--- a/src/startup.rs
++++ b/src/startup.rs
+@@ -217,8 +217,13 @@ impl TableDelegate for StartupTable {
+     }
+ 
+     fn column(&self, col_ix: usize, _: &App) -> Column {
+-        let (key, title, width, k) = COLUMNS[col_ix];
++        let (key, title, width, k) = COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())];
++        let width = if crate::i18n::rtl() {
++            let widths: [f32; COLUMNS.len()] = [200.0, 145.0, 175.0, 100.0, 248.0];
++            widths[crate::i18n::column(col_ix, COLUMNS.len())]
++        } else { width };
+         let mut col = Column::new(key, title()).width(px(width)).sortable();
++        if crate::i18n::rtl() { col = col.text_right(); }
+         if k == Key::Name {
+             col = col.ascending();
+         }
+@@ -226,7 +231,7 @@ impl TableDelegate for StartupTable {
+     }
+ 
+     fn perform_sort(&mut self, col_ix: usize, sort: ColumnSort, _: &mut Window, cx: &mut Context<TableState<Self>>) {
+-        let key = COLUMNS[col_ix].3;
++        let key = COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())].3;
+         self.sort = match sort {
+             ColumnSort::Descending => (key, true),
+             ColumnSort::Ascending => (key, false),
+@@ -243,7 +248,7 @@ impl TableDelegate for StartupTable {
+         };
+         let p = &self.palette;
+         let e = &r.entry;
+-        let (value, color) = match COLUMNS[col_ix].3 {
++        let (value, color) = match COLUMNS[crate::i18n::column(col_ix, COLUMNS.len())].3 {
+             Key::Name => (e.name.clone(), p.text),
+             Key::Publisher => (r.publisher.clone(), p.text_secondary),
+             Key::Location => (location_text(e.source).to_string(), p.text_secondary),
+@@ -597,7 +602,7 @@ impl Render for StartupView {
+             .on_action(cx.listener(Self::search_online))
+             .on_action(cx.listener(Self::back))
+             .child(
+-                h_flex()
++                h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                     .gap_2()
+                     .px_3()
+                     .py_2()
+@@ -719,3 +724,5 @@ mod tests {
+         assert_eq!(t.rows.last().map(|r| r.entry.name.as_str()), Some("Realtek"));
+     }
+ }
++
++use gpui_kit::prelude::FluentBuilder as _;
+diff --git a/src/statusbar.rs b/src/statusbar.rs
+index 87f711f..9a3ffd5 100644
+--- a/src/statusbar.rs
++++ b/src/statusbar.rs
+@@ -50,8 +50,8 @@ pub fn right_text(snap: &Snapshot, age: Duration, paused: bool) -> (String, bool
+ 
+ pub fn render(state: StatusState, look: &Look, cx: &mut Context<TaskManager>) -> AnyElement {
+     let p = &look.palette;
+-    let mut left = h_flex().gap_4();
+-    let mut right = h_flex().gap_3().items_center().text_color(p.text_tertiary);
++    let mut left = h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).gap_4();
++    let mut right = h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse()).gap_3().items_center().text_color(p.text_tertiary);
+     match state.snap {
+         None => left = left.child(text::collecting()),
+         Some(s) => {
+@@ -66,7 +66,7 @@ pub fn render(state: StatusState, look: &Look, cx: &mut Context<TaskManager>) ->
+     }
+     // The pause says so in words and with an icon, not by a colour alone.
+     let paused = state.paused.then(|| {
+-        h_flex()
++        h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+             .gap_1()
+             .px_2()
+             .rounded_full()
+@@ -79,7 +79,7 @@ pub fn render(state: StatusState, look: &Look, cx: &mut Context<TaskManager>) ->
+     // the pause has: a state to notice, said in words too.
+     let sorting = state.sorting_held.map(|held| {
+         if held {
+-            h_flex()
++            h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+                 .id("status-sorting")
+                 .gap_1()
+                 .px_2()
+@@ -96,13 +96,13 @@ pub fn render(state: StatusState, look: &Look, cx: &mut Context<TaskManager>) ->
+     });
+     // Who runs it: restarting as administrator is one click away while it is not.
+     let badge = if state.elevated {
+-        h_flex()
++        h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+             .gap_1()
+             .child(Icon::new(IconName::Info).path("icons/shield-check.svg").small())
+             .child(text::admin())
+             .into_any_element()
+     } else {
+-        h_flex()
++        h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+             .id("status-permission")
+             .gap_1()
+             .px_1()
+@@ -115,7 +115,7 @@ pub fn render(state: StatusState, look: &Look, cx: &mut Context<TaskManager>) ->
+             .on_click(cx.listener(|this, _, window, cx| this.relaunch_elevated(window, cx)))
+             .into_any_element()
+     };
+-    h_flex()
++    h_flex().when(crate::i18n::rtl(), |el| el.flex_row_reverse())
+         .h(px(HEIGHT))
+         .flex_none()
+         .px_3()
+@@ -147,3 +147,5 @@ mod tests {
+         assert!(!is_stale(Duration::ZERO));
+     }
+ }
++
++use gpui_kit::prelude::FluentBuilder as _;
+diff --git a/src/text.rs b/src/text.rs
+index 2c0ac0f..3e3e68d 100644
+--- a/src/text.rs
++++ b/src/text.rs
+@@ -304,7 +304,7 @@ pub fn col_name() -> &'static str {
+     t!("Name")
+ }
+ pub fn col_pid() -> &'static str {
+-    "PID"
++    if crate::i18n::rtl() { "المعرّف" } else { "PID" }
+ }
+ pub fn col_cpu() -> &'static str {
+     t!("CPU")
